@@ -230,3 +230,19 @@ export const FAQS: FaqItem[] = [
       'Teams looking for a safe, committee-approved corporate brochure that blends into the Fortune 500 wallpaper. If you want to look like everyone else, there are ten thousand conventional agencies ready to take your money.',
   },
 ];
+
+export {
+  ADVISOR_CADENCES,
+  ADVISOR_DELIVERY_MODES,
+  ADVISOR_PRODUCTS,
+  ADVISOR_TRACK_META,
+  computeAdvisorSpec,
+  type AdvisorBroBrief,
+  type AdvisorCadence,
+  type AdvisorConfiguredSpec,
+  type AdvisorDeliveryMode,
+  type AdvisorProduct,
+  type AdvisorTrack,
+} from './advisorCatalog';
+
+

@@ -83,6 +83,7 @@ const NAV_ITEMS = [
   { id: 'home', label: 'Home', target: '#hero' },
   { id: 'manifesto', label: 'Manifesto', target: '#manifesto' },
   { id: 'capabilities', label: 'Capabilities', target: '#capabilities' },
+  { id: 'advisor-bro', label: 'Advisor Bro', target: '#advisor-bro' },
   { id: 'method', label: 'Method', target: '#method' },
   { id: 'edge', label: 'Unfair Edge', target: '#edge' },
   { id: 'founder', label: 'Founder', target: '#founder' },
@@ -94,6 +95,7 @@ const SERVICE_ITEMS = [
   { id: 'srv-1', label: 'Convention-Killing Products', target: '#capabilities' },
   { id: 'srv-2', label: 'Bespoke AI & Pipelines', target: '#capabilities' },
   { id: 'srv-3', label: 'Scroll-to-Roll Interfaces', target: '#capabilities' },
+  { id: 'srv-4', label: 'Advisor Bro (B2P & B2B)', target: '#advisor-bro' },
 ];
 
 /** Maps any hovered node to the full connected upstream/downstream circuit of wire IDs */
@@ -307,13 +309,23 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
     dragStartRef.current = null;
   };
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    setSubscribed(true);
-    setPulseBurst(true);
-    setEmail('');
-    setTimeout(() => setPulseBurst(false), 1800);
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      if (!res.ok) return;
+      setSubscribed(true);
+      setPulseBurst(true);
+      setEmail('');
+      setTimeout(() => setPulseBurst(false), 1800);
+    } catch {
+      // Ignore transient network errors
+    }
   };
 
   const handleAction = (target: string) => {

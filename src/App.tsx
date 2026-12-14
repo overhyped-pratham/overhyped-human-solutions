@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import type { ServiceCardData } from './data/siteData';
+import type { AdvisorBroBrief, ServiceCardData } from './data/siteData';
 import { BootPreloader } from './components/BootPreloader';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
@@ -11,6 +11,7 @@ import { HeadlineRunwaySection } from './components/HeadlineRunwaySection';
 import { ServicesRollSection } from './components/ServicesRollSection';
 import { MethodologySection } from './components/MethodologySection';
 import { BentoEdgeSection } from './components/BentoEdgeSection';
+import { AdvisorBroSection } from './components/AdvisorBroSection';
 import { FaqSection } from './components/FaqSection';
 import { FoundersSection } from './components/FoundersSection';
 import { PreFooterCta } from './components/PreFooterCta';
@@ -22,6 +23,7 @@ export function App() {
   const [booted, setBooted] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<ServiceCardData | null>(null);
+  const [advisorBrief, setAdvisorBrief] = useState<AdvisorBroBrief | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -77,6 +79,9 @@ export function App() {
         />
         <MethodologySection />
         <BentoEdgeSection />
+        <AdvisorBroSection
+          onDeployProduct={(brief) => setAdvisorBrief(brief)}
+        />
         <FaqSection />
         <FoundersSection />
         <PreFooterCta onOpenModal={() => setModalOpen(true)} />
@@ -92,9 +97,11 @@ export function App() {
       <RebellionModal
         isOpen={modalOpen}
         selectedService={selectedService}
+        advisorBrief={advisorBrief}
         onClose={() => {
           setModalOpen(false);
           setSelectedService(null);
+          setAdvisorBrief(null);
         }}
       />
     </div>

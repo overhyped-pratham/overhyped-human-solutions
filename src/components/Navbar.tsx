@@ -9,9 +9,9 @@ interface NavbarProps {
 const NAV_LINKS = [
   { label: 'MANIFESTO', target: '#manifesto' },
   { label: 'CAPABILITIES', target: '#capabilities' },
+  { label: 'ADVISOR BRO', target: '#advisor-bro' },
   { label: 'METHOD', target: '#method' },
   { label: 'EDGE', target: '#edge' },
-  { label: 'FOUNDER', target: '#founder' },
   { label: 'FAQ', target: '#faq' },
 ];
 
@@ -65,7 +65,7 @@ export function Navbar({ onOpenModal, onScrollTo }: NavbarProps) {
         <nav
           className={`mx-auto flex items-center justify-between gap-2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             scrolled
-              ? 'max-w-4xl rounded-full border border-[#0A0A0A]/25 px-3 py-1.5 sm:px-4 sm:py-2 liquid-pill-glass shadow-[0_12px_36px_rgba(10,10,10,0.12)]'
+              ? 'max-w-5xl rounded-full border border-[#0A0A0A]/25 px-3 py-1.5 sm:px-4 sm:py-2 liquid-pill-glass shadow-[0_12px_36px_rgba(10,10,10,0.12)]'
               : 'max-w-[1440px] border-b border-transparent px-4 py-3.5 sm:px-6 sm:py-4 md:px-10 bg-transparent'
           }`}
         >
@@ -92,13 +92,13 @@ export function Navbar({ onOpenModal, onScrollTo }: NavbarProps) {
           </button>
 
           {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-5 lg:gap-6">
+          <div className="hidden md:flex items-center gap-4 lg:gap-6">
             {NAV_LINKS.map((item) => (
               <button
                 key={item.target}
                 type="button"
                 onClick={() => onScrollTo(item.target)}
-                className="font-tech text-[11px] font-medium uppercase tracking-[0.16em] text-[#0A0A0A]/80 hover:text-[#CC2200] transition-colors cursor-pointer"
+                className="font-tech text-[11px] font-medium uppercase tracking-[0.14em] text-[#0A0A0A]/80 hover:text-[#CC2200] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {item.label}
               </button>

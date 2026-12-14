@@ -8,8 +8,8 @@ interface ChatMessage {
 
 const QUICK_PROMPTS = [
   'What does "Eliminate the Convention" mean?',
+  'What is Advisor Bro (B2P & B2B)?',
   'How fast do you ship?',
-  'What do you actually build?',
 ];
 
 export function AntiHypeAssistant({ onOpenModal }: { onOpenModal: () => void }) {
@@ -23,37 +23,39 @@ export function AntiHypeAssistant({ onOpenModal }: { onOpenModal: () => void }) 
     },
   ]);
 
-  const replyTo = (query: string) => {
+  const replyTo = async (query: string) => {
+    setMessages((prev) => [...prev, { role: 'user', text: query }]);
+
+    try {
+      const res = await fetch('/api/assistant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, rawTruthMode }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (typeof data?.answer === 'string' && data.answer) {
+          setMessages((prev) => [...prev, { role: 'bot', text: data.answer }]);
+          return;
+        }
+      }
+    } catch {
+      // Fall back to local response if backend is unreachable
+    }
+
     const q = query.toLowerCase();
     let answer = '';
-
-    if (q.includes('fast') || q.includes('time') || q.includes('ship')) {
+    if (q.includes('advisor') || q.includes('b2p') || q.includes('b2b')) {
       answer = rawTruthMode
-        ? '48 hours to a clickable prototype. 2–4 weeks to full production. Legacy agencies burn 6 weeks just aligning on font weights.'
-        : 'We operate in rapid 48-hour build loops so you see real interactive software in days, not slide decks in quarters.';
-    } else if (q.includes('build') || q.includes('service') || q.includes('do')) {
-      answer = rawTruthMode
-        ? 'Three things: scroll-to-roll flagship websites people actually remember, custom AI workflows that replace manual glue-work, and anti-template product identities.'
-        : 'We specialize in bespoke scroll-driven web experiences, custom AI agent systems, and category-defining product design.';
-    } else if (q.includes('founder') || q.includes('who') || q.includes('pratham') || q.includes('contact')) {
-      answer = rawTruthMode
-        ? 'Founded by Pratham Shaliya. Reach him directly at ssudhirasha@gmail.com, GitHub (@overhyped-pratham), or LinkedIn (in/pratham-shaliya).'
-        : 'Overhyped Human Solutions is founded by Pratham Shaliya. You can connect directly via email (ssudhirasha@gmail.com), GitHub, or LinkedIn in the Founder section.';
-    } else if (q.includes('price') || q.includes('cost') || q.includes('slot')) {
-      answer = rawTruthMode
-        ? 'Fixed-scope sprints, full IP ownership, zero retainer hostage games. Click "Start Your Rebellion" and tell us what convention needs deleting.'
-        : 'Engagements are scoped cleanly around outcomes with 100% code ownership. Book a strategy call to scope your build.';
+        ? 'Advisor Bro turns customized business advisory into fixed-scope products—zero bloated consulting retainers. Pick B2P for solo founder/operator leverage or B2B for full team GTM & AI systems.'
+        : 'Advisor Bro packages our customized business strategy, GTM, and AI operations into modular products tailored for both individuals (B2P) and companies (B2B).';
     } else {
       answer = rawTruthMode
         ? '"Eliminate the Convention" means refusing to copy whatever boring SaaS layout your competitors bought. We design from first principles so buyers stop scrolling and remember you.'
         : 'Our motto is a filter for every line of code we ship: question default habits, remove unnecessary friction, and build distinct digital products.';
     }
 
-    setMessages((prev) => [
-      ...prev,
-      { role: 'user', text: query },
-      { role: 'bot', text: answer },
-    ]);
+    setMessages((prev) => [...prev, { role: 'bot', text: answer }]);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
