@@ -182,14 +182,14 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
       });
     }
 
-    // 4. Navigation "Founder" -> Contact Dot & "Start Rebellion" -> Stay Updated Dot
+    // 4. Navigation "Founder" -> Contact Dot (routed low under Capabilities column into gutter) & "Start Rebellion" -> Stay Updated Dot
     const founderTail = centerOf(navTailRefs.current['founder']);
     const contactDot = centerOf(contactDotRef.current);
     if (founderTail && contactDot) {
       const dx = contactDot.x - founderTail.x;
       nextWires.push({
         id: 'wire-contact',
-        d: `M ${founderTail.x} ${founderTail.y} C ${founderTail.x + dx * 0.52} ${founderTail.y}, ${contactDot.x - dx * 0.45} ${contactDot.y}, ${contactDot.x} ${contactDot.y}`,
+        d: `M ${founderTail.x} ${founderTail.y} C ${founderTail.x + dx * 0.72} ${founderTail.y}, ${contactDot.x - dx * 0.16} ${contactDot.y + 40}, ${contactDot.x} ${contactDot.y}`,
         stroke: 'rgba(255,255,255,0.24)',
         dashed: false,
         group: 'contact',
@@ -527,7 +527,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
         </div>
 
         {/* Bottom Telemetry Bar */}
-        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-tech text-[11px] text-white/55">
+        <div className="pt-8 md:pr-20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-tech text-[11px] text-white/55">
           <div className="flex flex-wrap items-center gap-3">
             <span>© 2026 OVERHYPED HUMAN SOLUTIONS.</span>
             <span>|</span>
