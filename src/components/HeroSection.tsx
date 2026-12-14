@@ -187,17 +187,17 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full bg-[#F5F0E8] paper-grid pt-28 pb-16 px-6 md:px-12 flex items-center border-b border-[#0A0A0A]"
+      className="relative min-h-screen w-full bg-[#F5F0E8] paper-grid pt-24 pb-12 px-4 sm:pt-28 sm:pb-16 sm:px-6 md:px-12 flex items-center border-b border-[#0A0A0A] overflow-x-clip"
     >
-      <div className="mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div className="mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
         {/* Left Editorial Column */}
-        <div ref={headlineRef} className="lg:col-span-7 space-y-6">
-          <div className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[#0A0A0A] bg-white px-3.5 py-1.5 font-tech text-[11px] font-medium uppercase tracking-[0.16em]">
-            <span className="h-2 w-2 rounded-full bg-[#CC2200] animate-pulse" />
-            <span>OVERHYPED HUMAN SOLUTIONS // EST. 2026</span>
+        <div ref={headlineRef} className="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[#0A0A0A] bg-white px-3 py-1.5 font-tech text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] max-w-full">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#CC2200] animate-pulse" />
+            <span className="truncate">OVERHYPED HUMAN SOLUTIONS // EST. 2026</span>
           </div>
 
-          <h1 className="hero-stagger font-editorial font-black uppercase text-[#0A0A0A] text-[clamp(2.65rem,5.3vw,5.2rem)] leading-[0.94] tracking-tight">
+          <h1 className="hero-stagger font-editorial font-black uppercase text-[#0A0A0A] text-[clamp(2.05rem,8.4vw,5.2rem)] leading-[0.94] tracking-tight">
             YOUR INDUSTRY RUNS ON{' '}
             <span className="relative inline-block text-[#CC2200]">
               90% RECYCLED
@@ -301,13 +301,13 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
         >
           <div className="relative w-full max-w-[440px] aspect-square rounded-3xl border border-[#0A0A0A] bg-white p-4 brutal-shadow overflow-hidden">
             {/* Top Telemetry Strip */}
-            <div className="flex items-center justify-between border-b border-[#0A0A0A]/15 pb-2.5 font-tech text-[10px] uppercase tracking-[0.16em]">
+            <div className="flex items-center justify-between gap-2 border-b border-[#0A0A0A]/15 pb-2.5 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em]">
               <span className="flex items-center gap-1.5 font-bold text-[#0A0A0A]">
                 <span className="h-2 w-2 rounded-full bg-[#CC2200]" />
                 KINETIC_CORE.01
               </span>
               <span className="text-[#3A3A3A]">
-                SCROLL VELOCITY: <strong className="text-[#CC2200]">{liveRpm} RPM</strong>
+                VELOCITY: <strong className="text-[#CC2200]">{liveRpm} RPM</strong>
               </span>
             </div>
 
@@ -318,9 +318,9 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
             />
 
             {/* Bottom Telemetry Strip */}
-            <div className="flex items-center justify-between border-t border-[#0A0A0A]/15 pt-2.5 font-tech text-[10px] uppercase tracking-[0.14em] text-[#3A3A3A]">
-              <span>STATUS: ELIMINATING_DEFAULTS</span>
-              <span className="text-[#0A0A0A] font-bold">Y: {Math.round(scrollY)}PX</span>
+            <div className="flex items-center justify-between gap-2 border-t border-[#0A0A0A]/15 pt-2.5 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#3A3A3A]">
+              <span className="truncate">STATUS: ELIMINATING_DEFAULTS</span>
+              <span className="text-[#0A0A0A] font-bold shrink-0">Y: {Math.round(scrollY)}PX</span>
             </div>
           </div>
         </div>

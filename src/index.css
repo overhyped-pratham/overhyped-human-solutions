@@ -159,6 +159,15 @@
   animation: wire-flow 0.55s linear infinite;
 }
 
+/* Hide scrollbars cleanly for mobile horizontal snap carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 .animate-draw {
   stroke-dasharray: 600;
   stroke-dashoffset: 0;

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SERVICES, type ServiceCardData } from '../data/siteData';
 import { useRunwayProgress } from '../hooks/useScrollProgress';
@@ -10,7 +10,7 @@ interface ServicesRollSectionProps {
 function ServiceIcon({ type }: { type: ServiceCardData['iconType'] }) {
   if (type === 'prism') {
     return (
-      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+      <svg width="48" height="48" viewBox="0 0 56 56" fill="none" className="sm:w-14 sm:h-14">
         <polygon
           points="28,4 52,46 4,46"
           stroke="#CC2200"
@@ -25,7 +25,7 @@ function ServiceIcon({ type }: { type: ServiceCardData['iconType'] }) {
   }
   if (type === 'circuit') {
     return (
-      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+      <svg width="48" height="48" viewBox="0 0 56 56" fill="none" className="sm:w-14 sm:h-14">
         <rect
           x="14"
           y="14"
@@ -48,7 +48,7 @@ function ServiceIcon({ type }: { type: ServiceCardData['iconType'] }) {
     );
   }
   return (
-    <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+    <svg width="48" height="48" viewBox="0 0 56 56" fill="none" className="sm:w-14 sm:h-14">
       <ellipse
         cx="28"
         cy="28"
@@ -80,7 +80,7 @@ function ServiceCard({
   onSelect: (s: ServiceCardData) => void;
 }) {
   return (
-    <article className="relative flex w-full shrink-0 overflow-hidden rounded-3xl border border-[#0A0A0A] bg-white brutal-shadow lg:w-[760px] xl:w-[820px]">
+    <article className="relative flex w-full shrink-0 snap-center overflow-hidden rounded-2xl sm:rounded-3xl border border-[#0A0A0A] bg-white brutal-shadow lg:w-[760px] xl:w-[820px]">
       {/* Rotated Vertical Left Spine Label */}
       <div className="hidden sm:flex w-12 shrink-0 items-center justify-center border-r border-[#0A0A0A] bg-[#F5F0E8]">
         <span className="-rotate-90 whitespace-nowrap font-tech text-[10px] font-bold uppercase tracking-[0.24em] text-[#0A0A0A]">
@@ -89,29 +89,29 @@ function ServiceCard({
       </div>
 
       {/* Main Card Body */}
-      <div className="flex flex-1 flex-col justify-between p-7 md:p-10">
-        <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-7 md:p-10">
+        <div className="flex items-start justify-between gap-3">
           <ServiceIcon type={service.iconType} />
           <div className="text-right">
             <span className="font-tech text-xs font-bold tracking-[0.18em] text-[#CC2200]">
               {service.index} / {service.total}
             </span>
-            <div className="mt-1 font-tech text-[10px] uppercase tracking-[0.14em] text-[#3A3A3A]">
+            <div className="mt-1 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-[#3A3A3A] max-w-[160px] sm:max-w-none">
               {service.outcomeMetric}
             </div>
           </div>
         </div>
 
-        <div className="my-6 space-y-4">
-          <h3 className="font-editorial font-black uppercase text-2xl sm:text-3xl md:text-4xl leading-[0.98] tracking-tight text-[#0A0A0A]">
+        <div className="my-5 sm:my-6 space-y-3 sm:space-y-4">
+          <h3 className="font-editorial font-black uppercase text-xl sm:text-3xl md:text-4xl leading-[0.98] tracking-tight text-[#0A0A0A]">
             {service.title}
           </h3>
-          <p className="text-sm md:text-base leading-relaxed text-[#3A3A3A] font-ui max-w-xl">
+          <p className="text-xs sm:text-sm md:text-base leading-relaxed text-[#3A3A3A] font-ui max-w-xl">
             {service.tagline}
           </p>
         </div>
 
-        <div className="border-t border-[#0A0A0A]/15 pt-5">
+        <div className="border-t border-[#0A0A0A]/15 pt-4 sm:pt-5">
           <div className="font-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#0A0A0A] mb-3">
             PRACTICE OFFERINGS
           </div>
@@ -127,7 +127,7 @@ function ServiceCard({
             ))}
           </ul>
 
-          <div className="mt-6 flex items-center justify-between">
+          <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => onSelect(service)}
@@ -136,7 +136,7 @@ function ServiceCard({
               <span>INSPECT BLUEPRINT</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
-            <span className="font-tech text-[10px] uppercase tracking-[0.14em] text-[#3A3A3A]">
+            <span className="font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#3A3A3A]">
               CUSTOM BUILT // ZERO TEMPLATE
             </span>
           </div>
@@ -148,15 +148,35 @@ function ServiceCard({
 
 export function ServicesRollSection({ onSelectService }: ServicesRollSectionProps) {
   const runwayRef = useRef<HTMLDivElement>(null);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const [mobileIndex, setMobileIndex] = useState(0);
   const progress = useRunwayProgress(runwayRef);
 
-  // Horizontal roll across the 3 cards: starts slightly right (12vw) and rolls to -118vw
+  // Horizontal roll across the 3 cards: starts slightly right (12vw) and rolls to -114vw
   const translateX = 12 - progress * 126;
   const activeIndex = Math.min(
     SERVICES.length - 1,
     Math.floor(progress * SERVICES.length * 0.99)
   );
   const activeService = SERVICES[activeIndex];
+  const mobileActiveService = SERVICES[mobileIndex];
+
+  const handleMobileScroll = () => {
+    const el = mobileTrackRef.current;
+    if (!el) return;
+    const stepWidth = el.clientWidth * 0.88;
+    if (stepWidth <= 0) return;
+    const idx = Math.round(el.scrollLeft / stepWidth);
+    setMobileIndex(Math.max(0, Math.min(SERVICES.length - 1, idx)));
+  };
+
+  const scrollToMobileCard = (idx: number) => {
+    const el = mobileTrackRef.current;
+    if (!el) return;
+    const cards = el.querySelectorAll('article');
+    cards[idx]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    setMobileIndex(idx);
+  };
 
   return (
     <section
@@ -214,18 +234,55 @@ export function ServicesRollSection({ onSelectService }: ServicesRollSectionProp
         </div>
       </div>
 
-      {/* Mobile Vertical Stack */}
-      <div className="lg:hidden px-6 py-16 space-y-8">
-        <div className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#CC2200] font-bold">
-          ✦ // CAPABILITY_ROLL
+      {/* Mobile Horizontal Swipe-to-Roll Carousel */}
+      <div className="lg:hidden py-14 space-y-6">
+        <div className="px-4 sm:px-6 flex items-center justify-between gap-2">
+          <span className="font-tech text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#CC2200] font-bold">
+            ✦ // CAPABILITY_ROLL
+          </span>
+          <span className="font-tech text-[10px] uppercase tracking-[0.14em] text-[#3A3A3A]">
+            SWIPE CARDS →
+          </span>
         </div>
-        {SERVICES.map((service) => (
-          <ServiceCard
-            key={service.id}
-            service={service}
-            onSelect={onSelectService}
-          />
-        ))}
+
+        <div
+          ref={mobileTrackRef}
+          onScroll={handleMobileScroll}
+          className="flex overflow-x-auto snap-x snap-mandatory gap-4 px-4 sm:px-6 pb-2 no-scrollbar"
+        >
+          {SERVICES.map((service) => (
+            <div key={service.id} className="w-[88vw] sm:w-[82vw] shrink-0 snap-center">
+              <ServiceCard
+                service={service}
+                onSelect={onSelectService}
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Mobile Synced Pill Pagination */}
+        <div className="px-4 flex justify-center">
+          <div className="inline-flex items-center gap-3 rounded-full border border-[#0A0A0A] bg-[#F5F0E8] px-4 py-2 brutal-shadow-sm max-w-full">
+            <span className="font-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[#0A0A0A] truncate">
+              {mobileActiveService.index} / {mobileActiveService.total} — {mobileActiveService.shortTitle}
+            </span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {SERVICES.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => scrollToMobileCard(idx)}
+                  aria-label={`View ${s.shortTitle}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === mobileIndex
+                      ? 'w-5 bg-[#CC2200]'
+                      : 'w-2 bg-[#0A0A0A]/25'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

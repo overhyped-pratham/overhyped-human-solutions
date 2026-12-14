@@ -339,7 +339,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
         }`}
       />
 
-      <div className="relative mx-auto max-w-[1400px] px-6 pt-16 pb-10 md:px-12">
+      <div className="relative mx-auto max-w-[1400px] px-5 pt-14 pb-24 sm:px-6 md:pt-16 md:pb-10 md:px-12">
         {/* Interactive Canvas Header Hint */}
         <div className="hidden lg:flex items-center justify-between mb-5 font-tech text-[10px] uppercase tracking-[0.18em] text-white/40">
           <span>WORKFLOW_GRAPH // DRAG CORE HUB TO FLEX WIRES · HOVER NODES TO TRACE CIRCUITS</span>
@@ -509,8 +509,29 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
               />
             </div>
 
+            {/* Mobile Mini Wire Fan connecting Core Hub to Social Nodes */}
+            <svg
+              viewBox="0 0 280 34"
+              className="lg:hidden w-full max-w-[280px] h-8 -mb-1"
+              fill="none"
+            >
+              {SOCIAL_NODES.map((node, idx) => {
+                const tx = 24 + idx * 46;
+                return (
+                  <path
+                    key={node.id}
+                    d={`M 140 0 C 140 16, ${tx} 16, ${tx} 34`}
+                    stroke={node.wireColor}
+                    strokeWidth="1.5"
+                    strokeDasharray="4 4"
+                    className="animate-wire-flow"
+                  />
+                );
+              })}
+            </svg>
+
             {/* Circular Social / Channel Nodes Row */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mt-2 lg:mt-10 flex flex-wrap items-center justify-center gap-2.5">
               {SOCIAL_NODES.map((node) => {
                 const Icon = node.icon;
                 const wireId = `social-${node.id}`;

@@ -2,8 +2,8 @@ import { ArrowRight } from 'lucide-react';
 
 export function PreFooterCta({ onOpenModal }: { onOpenModal: () => void }) {
   return (
-    <section className="relative z-20 bg-[#F5F0E8] px-6 pb-24 pt-6 md:px-12">
-      <div className="mx-auto max-w-[1260px] rounded-[2rem] border border-[#0A0A0A] bg-[#CC2200] px-6 py-16 md:px-16 md:py-24 text-center brutal-shadow relative overflow-hidden">
+    <section className="relative z-20 bg-[#F5F0E8] px-4 pb-16 pt-4 sm:px-6 md:pb-24 md:pt-6 md:px-12">
+      <div className="mx-auto max-w-[1260px] rounded-3xl sm:rounded-[2rem] border border-[#0A0A0A] bg-[#CC2200] px-5 py-12 sm:px-8 sm:py-16 md:px-16 md:py-24 text-center brutal-shadow relative overflow-hidden">
         {/* Subtle grid accent */}
         <div
           className="pointer-events-none absolute inset-0 opacity-15"
@@ -14,12 +14,12 @@ export function PreFooterCta({ onOpenModal }: { onOpenModal: () => void }) {
           }}
         />
 
-        <div className="relative z-10 flex flex-col items-center space-y-8">
-          <span className="rounded-full border border-[#0A0A0A] bg-[#F5F0E8] px-4 py-1.5 font-tech text-[11px] font-bold uppercase tracking-[0.2em] text-[#0A0A0A]">
+        <div className="relative z-10 flex flex-col items-center space-y-6 sm:space-y-8">
+          <span className="rounded-full border border-[#0A0A0A] bg-[#F5F0E8] px-3.5 py-1.5 font-tech text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#0A0A0A]">
             OVERHYPED HUMAN SOLUTIONS // FINAL CALL
           </span>
 
-          <h2 className="max-w-4xl font-editorial font-black uppercase text-4xl sm:text-6xl md:text-7xl leading-[0.92] tracking-tight text-white">
+          <h2 className="max-w-4xl font-editorial font-black uppercase text-[2rem] sm:text-6xl md:text-7xl leading-[0.94] tracking-tight text-white">
             READY TO ELIMINATE THE CONVENTION?
           </h2>
 

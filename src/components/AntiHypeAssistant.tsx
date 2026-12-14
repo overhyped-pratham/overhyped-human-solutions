@@ -64,9 +64,9 @@ export function AntiHypeAssistant({ onOpenModal }: { onOpenModal: () => void }) 
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
       {open && (
-        <div className="mb-4 w-[340px] sm:w-[370px] rounded-2xl border border-[#0A0A0A] bg-[#0A0A0A] text-[#F5F0E8] brutal-shadow overflow-hidden">
+        <div className="mb-3 sm:mb-4 w-[calc(100vw-2rem)] max-w-[370px] rounded-2xl border border-[#0A0A0A] bg-[#0A0A0A] text-[#F5F0E8] brutal-shadow overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-white/15 px-4 py-3 bg-[#141414]">
             <div className="flex items-center gap-2 font-tech text-[11px] font-bold uppercase tracking-[0.14em]">

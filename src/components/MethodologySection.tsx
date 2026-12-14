@@ -124,14 +124,17 @@ export function MethodologySection() {
       </div>
 
       {/* Mobile Fallback */}
-      <div className="lg:hidden px-6 py-16 space-y-6">
-        <div className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#CC2200] font-bold">
-          ✦ // ANTI-CONVENTION METHODOLOGY
+      <div className="lg:hidden px-4 sm:px-6 py-14 space-y-5">
+        <div className="flex items-center justify-between font-tech text-[10px] sm:text-[11px] uppercase tracking-[0.18em]">
+          <span className="text-[#CC2200] font-bold">
+            ✦ // ANTI-CONVENTION METHODOLOGY
+          </span>
+          <span className="text-[#3A3A3A]">4 STAGES</span>
         </div>
         {METHODOLOGY_STAGES.map((stage) => (
           <div
             key={stage.numeral}
-            className="rounded-2xl border border-[#0A0A0A] bg-white p-6 space-y-3 brutal-shadow-sm"
+            className="rounded-2xl border border-[#0A0A0A] bg-white p-5 sm:p-6 space-y-3 brutal-shadow-sm"
           >
             <div className="flex items-baseline justify-between">
               <span className="font-tech text-4xl font-bold text-[#CC2200]">
@@ -147,6 +150,9 @@ export function MethodologySection() {
             <p className="text-sm text-[#3A3A3A] leading-relaxed font-ui">
               {stage.description}
             </p>
+            <div className="border-t border-[#0A0A0A]/10 pt-2.5 font-tech text-[10px] text-[#CC2200] font-bold">
+              {'>'} {stage.signal}
+            </div>
           </div>
         ))}
       </div>

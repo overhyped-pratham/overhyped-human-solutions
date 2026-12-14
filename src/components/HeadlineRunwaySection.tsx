@@ -64,11 +64,11 @@ export function HeadlineRunwaySection() {
       </div>
 
       {/* Mobile Fallback */}
-      <div className="lg:hidden px-6 py-20 border-b border-[#0A0A0A]">
-        <div className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#3A3A3A] mb-4">
+      <div className="lg:hidden px-4 sm:px-6 py-16 border-b border-[#0A0A0A]">
+        <div className="font-tech text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#3A3A3A] mb-4">
           ✦ // THE REBELLION BLUEPRINT
         </div>
-        <h2 className="font-editorial font-black uppercase text-4xl sm:text-5xl leading-[0.94] tracking-tight text-[#0A0A0A]">
+        <h2 className="font-editorial font-black uppercase text-[2.15rem] sm:text-5xl leading-[0.94] tracking-tight text-[#0A0A0A]">
           WHAT WE BUILD TO{' '}
           <span className="text-[#CC2200] underline decoration-[#CC2200] decoration-4 underline-offset-4">
             ELIMINATE

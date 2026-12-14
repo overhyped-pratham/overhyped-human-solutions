@@ -2,16 +2,16 @@ export function BentoEdgeSection() {
   return (
     <section
       id="edge"
-      className="relative z-20 bg-white border-t border-[#0A0A0A] px-6 py-24 md:px-12"
+      className="relative z-20 bg-white border-t border-[#0A0A0A] px-4 py-16 sm:px-6 md:py-24 md:px-12 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1360px]">
         {/* Header */}
-        <div className="mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="mb-10 md:mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <div className="font-tech text-xs font-bold uppercase tracking-[0.2em] text-[#CC2200] mb-4">
               ✦ // UNFAIR_ADVANTAGE
             </div>
-            <h2 className="font-editorial font-black uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.94] tracking-tight text-[#0A0A0A]">
+            <h2 className="font-editorial font-black uppercase text-[2rem] sm:text-5xl md:text-6xl leading-[0.94] tracking-tight text-[#0A0A0A]">
               Engineered to Break Rules.{' '}
               <span className="relative inline-block">
                 Built for Rebels.
@@ -199,30 +199,30 @@ export function BentoEdgeSection() {
               <span className="text-[#3A3A3A]">ASYMMETRIC OUTCOMES</span>
             </div>
 
-            <div className="rounded-xl border border-[#0A0A0A] bg-white p-5 mb-6">
-              <div className="grid grid-cols-3 gap-3 mb-4">
-                <div className="rounded-lg border border-[#0A0A0A]/15 bg-[#F5F0E8] p-3">
-                  <div className="font-tech text-lg md:text-2xl font-bold text-[#CC2200]">
+            <div className="rounded-xl border border-[#0A0A0A] bg-white p-4 sm:p-5 mb-6">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4">
+                <div className="rounded-lg border border-[#0A0A0A]/15 bg-[#F5F0E8] p-2.5 sm:p-3">
+                  <div className="font-tech text-base sm:text-lg md:text-2xl font-bold text-[#CC2200]">
                     3.8x
                   </div>
-                  <div className="font-tech text-[10px] uppercase text-[#3A3A3A]">
+                  <div className="font-tech text-[9px] sm:text-[10px] uppercase text-[#3A3A3A] leading-tight">
                     Brand Recall
                   </div>
                 </div>
-                <div className="rounded-lg border border-[#0A0A0A]/15 bg-[#F5F0E8] p-3">
-                  <div className="font-tech text-lg md:text-2xl font-bold text-[#0A0A0A]">
+                <div className="rounded-lg border border-[#0A0A0A]/15 bg-[#F5F0E8] p-2.5 sm:p-3">
+                  <div className="font-tech text-base sm:text-lg md:text-2xl font-bold text-[#0A0A0A]">
                     74%
                   </div>
-                  <div className="font-tech text-[10px] uppercase text-[#3A3A3A]">
+                  <div className="font-tech text-[9px] sm:text-[10px] uppercase text-[#3A3A3A] leading-tight">
                     Ops Automated
                   </div>
                 </div>
-                <div className="rounded-lg border border-[#0A0A0A]/15 bg-[#F5F0E8] p-3">
-                  <div className="font-tech text-lg md:text-2xl font-bold text-[#0A0A0A]">
+                <div className="rounded-lg border border-[#0A0A0A]/15 bg-[#F5F0E8] p-2.5 sm:p-3">
+                  <div className="font-tech text-base sm:text-lg md:text-2xl font-bold text-[#0A0A0A]">
                     0
                   </div>
-                  <div className="font-tech text-[10px] uppercase text-[#3A3A3A]">
-                    Templates Used
+                  <div className="font-tech text-[9px] sm:text-[10px] uppercase text-[#3A3A3A] leading-tight">
+                    Templates
                   </div>
                 </div>
               </div>

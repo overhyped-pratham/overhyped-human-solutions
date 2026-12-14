@@ -5,19 +5,19 @@ export function FoundersSection() {
   return (
     <section
       id="founder"
-      className="relative z-20 bg-white border-t border-[#0A0A0A] px-6 py-20 md:px-12"
+      className="relative z-20 bg-white border-t border-[#0A0A0A] px-4 py-14 sm:px-6 md:py-20 md:px-12"
     >
       <div className="mx-auto max-w-[1260px]">
-        <div className="rounded-3xl border border-[#0A0A0A] bg-[#F5F0E8] p-8 md:p-12 brutal-shadow">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="rounded-2xl sm:rounded-3xl border border-[#0A0A0A] bg-[#F5F0E8] p-5 sm:p-8 md:p-12 brutal-shadow">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
             {/* Left Identity */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#0A0A0A] bg-white px-3.5 py-1 font-tech text-[11px] font-bold uppercase tracking-[0.18em] text-[#CC2200]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#0A0A0A] bg-white px-3 py-1 font-tech text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[#CC2200]">
                 <span className="h-2 w-2 rounded-full bg-[#CC2200]" />
                 <span>FOUNDER // HUMAN BEHIND THE CODE</span>
               </div>
 
-              <h2 className="font-editorial font-black uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.94] tracking-tight text-[#0A0A0A]">
+              <h2 className="font-editorial font-black uppercase text-[2.1rem] sm:text-5xl md:text-6xl leading-[0.94] tracking-tight text-[#0A0A0A]">
                 {FOUNDER.name}
               </h2>
 
