@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Github, Globe, Linkedin, Mail, Radio, Terminal } from 'lucide-react';
+import { FOUNDER } from '../data/siteData';
 
 interface NodeFooterProps {
   onScrollTo: (id: string) => void;
@@ -7,12 +8,12 @@ interface NodeFooterProps {
 }
 
 const SOCIAL_NODES = [
-  { id: 'github', label: 'GH', icon: Github, href: '#edge' },
-  { id: 'linkedin', label: 'IN', icon: Linkedin, href: '#manifesto' },
-  { id: 'web', label: 'WEB', icon: Globe, href: '#hero' },
-  { id: 'cli', label: 'CLI', icon: Terminal, href: '#capabilities' },
-  { id: 'signal', label: 'SIG', icon: Radio, href: '#method' },
-  { id: 'mail', label: 'MAIL', icon: Mail, href: 'mailto:rebels@overhypedhumans.com' },
+  { id: 'github', label: 'GitHub', icon: Github, href: FOUNDER.github, external: true },
+  { id: 'linkedin', label: 'LinkedIn', icon: Linkedin, href: FOUNDER.linkedin, external: true },
+  { id: 'mail', label: 'Email', icon: Mail, href: `mailto:${FOUNDER.email}`, external: false },
+  { id: 'web', label: 'Top', icon: Globe, href: '#hero', external: false },
+  { id: 'cli', label: 'Capabilities', icon: Terminal, href: '#capabilities', external: false },
+  { id: 'signal', label: 'Method', icon: Radio, href: '#method', external: false },
 ];
 
 export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
@@ -52,7 +53,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                 OVERHYPED HUMAN SOLUTIONS
               </div>
               <div className="mt-1 font-tech text-[11px] text-white/60">
-                MOTTO: ELIMINATE THE CONVENTION
+                FOUNDER: {FOUNDER.name.toUpperCase()} · {FOUNDER.motto.toUpperCase()}
               </div>
             </div>
 
@@ -92,6 +93,8 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                   <a
                     key={node.id}
                     href={node.href}
+                    target={node.external ? '_blank' : undefined}
+                    rel={node.external ? 'noopener noreferrer' : undefined}
                     onClick={(e) => {
                       if (node.href.startsWith('#')) {
                         e.preventDefault();
@@ -156,17 +159,40 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
 
           <div className="lg:col-span-3 space-y-3">
             <div className="font-tech text-[11px] font-bold uppercase tracking-[0.2em] text-[#CC2200]">
-              CONTACT
+              CONTACT &amp; FOUNDER
             </div>
+            <p className="font-tech text-xs text-white/90 font-bold">
+              {FOUNDER.name}
+            </p>
             <p className="font-tech text-xs text-white/75">
               <a
-                href="mailto:rebels@overhypedhumans.com"
-                className="inline-flex items-center gap-1 hover:text-[#CC2200] transition-colors"
+                href={`mailto:${FOUNDER.email}`}
+                className="inline-flex items-center gap-1 hover:text-[#CC2200] transition-colors break-all"
               >
-                rebels@overhypedhumans.com
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                {FOUNDER.email}
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
               </a>
             </p>
+            <div className="flex items-center gap-4 font-tech text-xs text-white/75">
+              <a
+                href={FOUNDER.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[#CC2200] transition-colors"
+              >
+                GITHUB
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
+              <a
+                href={FOUNDER.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[#CC2200] transition-colors"
+              >
+                LINKEDIN
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </div>
             <button
               type="button"
               onClick={onOpenModal}

@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { label: 'CAPABILITIES', target: '#capabilities' },
   { label: 'METHOD', target: '#method' },
   { label: 'EDGE', target: '#edge' },
+  { label: 'FOUNDER', target: '#founder' },
   { label: 'FAQ', target: '#faq' },
 ];
 

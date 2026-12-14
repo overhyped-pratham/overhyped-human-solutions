@@ -90,8 +90,8 @@ export function RebellionModal({
               CONVENTION MARKED FOR DELETION.
             </h3>
             <p className="font-ui text-sm md:text-base text-[#3A3A3A] max-w-md mx-auto">
-              We received your brief. A founding engineer from Overhyped Human Solutions
-              will reply within 24 hours—no sales reps, no slide decks.
+              We received your brief. Founder Pratham Shaliya &amp; the Overhyped Human
+              Solutions team will reply within 24 hours—no sales reps, no slide decks.
             </p>
             <button
               type="button"

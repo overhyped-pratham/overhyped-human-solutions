@@ -12,6 +12,7 @@ import { ServicesRollSection } from './components/ServicesRollSection';
 import { MethodologySection } from './components/MethodologySection';
 import { BentoEdgeSection } from './components/BentoEdgeSection';
 import { FaqSection } from './components/FaqSection';
+import { FoundersSection } from './components/FoundersSection';
 import { PreFooterCta } from './components/PreFooterCta';
 import { NodeFooter } from './components/NodeFooter';
 import { AntiHypeAssistant } from './components/AntiHypeAssistant';
@@ -77,6 +78,7 @@ export function App() {
         <MethodologySection />
         <BentoEdgeSection />
         <FaqSection />
+        <FoundersSection />
         <PreFooterCta onOpenModal={() => setModalOpen(true)} />
       </main>
 

@@ -35,6 +35,10 @@ export function AntiHypeAssistant({ onOpenModal }: { onOpenModal: () => void }) 
       answer = rawTruthMode
         ? 'Three things: scroll-to-roll flagship websites people actually remember, custom AI workflows that replace manual glue-work, and anti-template product identities.'
         : 'We specialize in bespoke scroll-driven web experiences, custom AI agent systems, and category-defining product design.';
+    } else if (q.includes('founder') || q.includes('who') || q.includes('pratham') || q.includes('contact')) {
+      answer = rawTruthMode
+        ? 'Founded by Pratham Shaliya. Reach him directly at ssudhirasha@gmail.com, GitHub (@overhyped-pratham), or LinkedIn (in/pratham-shaliya).'
+        : 'Overhyped Human Solutions is founded by Pratham Shaliya. You can connect directly via email (ssudhirasha@gmail.com), GitHub, or LinkedIn in the Founder section.';
     } else if (q.includes('price') || q.includes('cost') || q.includes('slot')) {
       answer = rawTruthMode
         ? 'Fixed-scope sprints, full IP ownership, zero retainer hostage games. Click "Start Your Rebellion" and tell us what convention needs deleting.'

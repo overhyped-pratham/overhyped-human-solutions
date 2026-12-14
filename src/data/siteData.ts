@@ -1,3 +1,27 @@
+export interface FounderProfile {
+  name: string;
+  role: string;
+  motto: string;
+  bio: string;
+  github: string;
+  githubHandle: string;
+  linkedin: string;
+  linkedinHandle: string;
+  email: string;
+}
+
+export const FOUNDER: FounderProfile = {
+  name: 'Pratham Shaliya',
+  role: 'Founder & Lead Architect',
+  motto: 'Eliminate the Convention',
+  bio: 'Building Overhyped Human Solutions for founders tired of cookie-cutter templates, committee decks, and slow agencies. Every project ships direct from first principles.',
+  github: 'https://github.com/overhyped-pratham',
+  githubHandle: '@overhyped-pratham',
+  linkedin: 'https://www.linkedin.com/in/pratham-shaliya',
+  linkedinHandle: 'in/pratham-shaliya',
+  email: 'ssudhirasha@gmail.com',
+};
+
 export interface ServiceCardData {
   id: string;
   index: string;
