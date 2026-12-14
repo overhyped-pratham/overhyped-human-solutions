@@ -4,8 +4,10 @@ import {
   Check,
   Github,
   Globe,
+  GripVertical,
   Linkedin,
   Mail,
+  RotateCcw,
   Sparkles,
   Terminal,
 } from 'lucide-react';
@@ -22,6 +24,8 @@ interface WirePath {
   stroke: string;
   dashed?: boolean;
   group: 'social' | 'nav' | 'service' | 'contact';
+  hasPacket?: boolean;
+  packetDur?: string;
 }
 
 const SOCIAL_NODES = [
@@ -92,6 +96,34 @@ const SERVICE_ITEMS = [
   { id: 'srv-3', label: 'Scroll-to-Roll Interfaces', target: '#capabilities' },
 ];
 
+/** Maps any hovered node to the full connected upstream/downstream circuit of wire IDs */
+function getActiveCircuit(activeNode: string | null): Set<string> {
+  const set = new Set<string>();
+  if (!activeNode) return set;
+
+  set.add(activeNode);
+
+  if (activeNode === 'core') {
+    NAV_ITEMS.forEach((n) => set.add(`nav-${n.id}`));
+    SOCIAL_NODES.forEach((s) => set.add(`social-${s.id}`));
+  }
+  if (activeNode === 'nav-capabilities') {
+    SERVICE_ITEMS.forEach((s) => set.add(`srv-${s.id}`));
+  }
+  if (activeNode.startsWith('srv-')) {
+    set.add('nav-capabilities');
+  }
+  if (activeNode === 'nav-founder' || activeNode === 'wire-contact') {
+    set.add('nav-founder');
+    set.add('wire-contact');
+  }
+  if (activeNode === 'nav-contact' || activeNode === 'wire-stay') {
+    set.add('nav-contact');
+    set.add('wire-stay');
+  }
+  return set;
+}
+
 export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const coreBottomRef = useRef<HTMLSpanElement>(null);
@@ -104,9 +136,17 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
   const stayDotRef = useRef<HTMLSpanElement>(null);
 
   const [wires, setWires] = useState<WirePath[]>([]);
-  const [hoveredWire, setHoveredWire] = useState<string | null>(null);
+  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [pulseBurst, setPulseBurst] = useState(false);
+
+  // Draggable Core Hub offset state
+  const [hubOffset, setHubOffset] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartRef = useRef<{ mx: number; my: number; ox: number; oy: number } | null>(
+    null
+  );
 
   const computeWires = useCallback(() => {
     const root = containerRef.current;
@@ -122,7 +162,6 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
       return {
         x: r.left - rootRect.left + r.width / 2,
         y: r.top - rootRect.top + r.height / 2,
-        top: r.top - rootRect.top,
       };
     };
 
@@ -131,7 +170,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
     // 1. Core Hub Bottom Port -> Social Circular Nodes
     const coreBottom = centerOf(coreBottomRef.current);
     if (coreBottom) {
-      SOCIAL_NODES.forEach((node) => {
+      SOCIAL_NODES.forEach((node, idx) => {
         const el = socialRefs.current[node.id];
         if (!el) return;
         const r = el.getBoundingClientRect();
@@ -144,6 +183,8 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
           stroke: node.wireColor,
           dashed: true,
           group: 'social',
+          hasPacket: idx % 2 === 0,
+          packetDur: `${2.2 + idx * 0.35}s`,
         });
       });
     }
@@ -151,7 +192,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
     // 2. Core Hub Right Port -> Navigation Red Dot Ports
     const coreRight = centerOf(coreRightRef.current);
     if (coreRight) {
-      NAV_ITEMS.forEach((item) => {
+      NAV_ITEMS.forEach((item, idx) => {
         const target = centerOf(navDotRefs.current[item.id]);
         if (!target) return;
         const dx = target.x - coreRight.x;
@@ -161,6 +202,8 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
           stroke: '#CC2200',
           dashed: true,
           group: 'nav',
+          hasPacket: idx === 2 || idx === 5 || idx === 7,
+          packetDur: `${2.1 + idx * 0.25}s`,
         });
       });
     }
@@ -168,7 +211,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
     // 3. Navigation "Capabilities" -> Services Dots
     const capTail = centerOf(navTailRefs.current['capabilities']);
     if (capTail) {
-      SERVICE_ITEMS.forEach((srv) => {
+      SERVICE_ITEMS.forEach((srv, idx) => {
         const target = centerOf(serviceDotRefs.current[srv.id]);
         if (!target) return;
         const dx = target.x - capTail.x;
@@ -178,11 +221,13 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
           stroke: 'rgba(255,255,255,0.28)',
           dashed: false,
           group: 'service',
+          hasPacket: idx === 1,
+          packetDur: '2.6s',
         });
       });
     }
 
-    // 4. Navigation "Founder" -> Contact Dot (routed low under Capabilities column into gutter) & "Start Rebellion" -> Stay Updated Dot
+    // 4. Navigation "Founder" -> Contact Dot (routed low under Capabilities column into gutter)
     const founderTail = centerOf(navTailRefs.current['founder']);
     const contactDot = centerOf(contactDotRef.current);
     if (founderTail && contactDot) {
@@ -190,12 +235,15 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
       nextWires.push({
         id: 'wire-contact',
         d: `M ${founderTail.x} ${founderTail.y} C ${founderTail.x + dx * 0.72} ${founderTail.y}, ${contactDot.x - dx * 0.16} ${contactDot.y + 40}, ${contactDot.x} ${contactDot.y}`,
-        stroke: 'rgba(255,255,255,0.24)',
+        stroke: 'rgba(255,255,255,0.26)',
         dashed: false,
         group: 'contact',
+        hasPacket: true,
+        packetDur: '3.2s',
       });
     }
 
+    // 5. Navigation "Start Rebellion" -> Stay Updated Dot
     const contactTail = centerOf(navTailRefs.current['contact']);
     const stayDot = centerOf(stayDotRef.current);
     if (contactTail && stayDot) {
@@ -203,9 +251,11 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
       nextWires.push({
         id: 'wire-stay',
         d: `M ${contactTail.x} ${contactTail.y} C ${contactTail.x + dx * 0.52} ${contactTail.y}, ${stayDot.x - dx * 0.45} ${stayDot.y}, ${stayDot.x} ${stayDot.y}`,
-        stroke: 'rgba(255,255,255,0.24)',
+        stroke: 'rgba(255,255,255,0.26)',
         dashed: false,
         group: 'contact',
+        hasPacket: true,
+        packetDur: '2.9s',
       });
     }
 
@@ -217,19 +267,53 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
     const ro = new ResizeObserver(() => computeWires());
     if (containerRef.current) ro.observe(containerRef.current);
     window.addEventListener('resize', computeWires);
-    const timer = setTimeout(computeWires, 200);
+    const timer = setTimeout(computeWires, 180);
     return () => {
       ro.disconnect();
       window.removeEventListener('resize', computeWires);
       clearTimeout(timer);
     };
-  }, [computeWires]);
+  }, [computeWires, hubOffset]);
+
+  // Drag handlers for interactive Core Hub node
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (window.innerWidth < 1024) return;
+    if ((e.target as HTMLElement).closest('button, a, input')) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setIsDragging(true);
+    setHoveredNode('core');
+    dragStartRef.current = {
+      mx: e.clientX,
+      my: e.clientY,
+      ox: hubOffset.x,
+      oy: hubOffset.y,
+    };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging || !dragStartRef.current) return;
+    const dx = e.clientX - dragStartRef.current.mx;
+    const dy = e.clientY - dragStartRef.current.my;
+    setHubOffset({
+      x: Math.max(-70, Math.min(90, dragStartRef.current.ox + dx)),
+      y: Math.max(-45, Math.min(55, dragStartRef.current.oy + dy)),
+    });
+  };
+
+  const handlePointerUp = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    setHoveredNode(null);
+    dragStartRef.current = null;
+  };
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
     setSubscribed(true);
+    setPulseBurst(true);
     setEmail('');
+    setTimeout(() => setPulseBurst(false), 1800);
   };
 
   const handleAction = (target: string) => {
@@ -240,15 +324,32 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
     }
   };
 
+  const activeCircuit = getActiveCircuit(hoveredNode);
+  const isHubMoved = hubOffset.x !== 0 || hubOffset.y !== 0;
+
   return (
     <footer
       id="contact"
       className="relative z-20 bg-[#0A0A0A] text-[#F5F0E8] dot-grid-dark border-t border-white/10 overflow-hidden"
     >
       {/* Subtle Ambient Vermilion Glow */}
-      <div className="pointer-events-none absolute -top-28 left-1/4 h-64 w-[520px] rounded-full bg-[#CC2200]/15 blur-[120px]" />
+      <div
+        className={`pointer-events-none absolute -top-28 left-1/4 h-64 w-[520px] rounded-full blur-[120px] transition-opacity duration-500 ${
+          hoveredNode || isDragging ? 'bg-[#CC2200]/28 opacity-100' : 'bg-[#CC2200]/15 opacity-85'
+        }`}
+      />
 
       <div className="relative mx-auto max-w-[1400px] px-6 pt-16 pb-10 md:px-12">
+        {/* Interactive Canvas Header Hint */}
+        <div className="hidden lg:flex items-center justify-between mb-5 font-tech text-[10px] uppercase tracking-[0.18em] text-white/40">
+          <span>WORKFLOW_GRAPH // DRAG CORE HUB TO FLEX WIRES · HOVER NODES TO TRACE CIRCUITS</span>
+          <span className="text-white/55">
+            {hoveredNode
+              ? `TRACING: ${hoveredNode.toUpperCase()}`
+              : `HUB_OFFSET: (${Math.round(hubOffset.x)}, ${Math.round(hubOffset.y)})`}
+          </span>
+        </div>
+
         {/* n8n Node Graph Canvas */}
         <div
           ref={containerRef}
@@ -260,8 +361,8 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
             fill="none"
           >
             <defs>
-              <filter id="node-wire-glow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="2.5" result="blur" />
+              <filter id="node-wire-glow" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="2.8" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
@@ -269,31 +370,106 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
               </filter>
             </defs>
             {wires.map((wire) => {
-              const isHot = hoveredWire === wire.id;
+              const isHot =
+                activeCircuit.has(wire.id) ||
+                (pulseBurst && (wire.id === 'wire-stay' || wire.id === 'nav-contact'));
+              const activeStroke =
+                pulseBurst && (wire.id === 'wire-stay' || wire.id === 'nav-contact')
+                  ? '#10B981'
+                  : isHot
+                    ? '#CC2200'
+                    : wire.stroke;
+
               return (
-                <path
-                  key={wire.id}
-                  d={wire.d}
-                  stroke={isHot ? '#CC2200' : wire.stroke}
-                  strokeWidth={isHot ? 2.4 : wire.group === 'nav' || wire.group === 'social' ? 1.65 : 1.25}
-                  strokeDasharray={wire.dashed ? '4 4' : undefined}
-                  strokeOpacity={isHot ? 1 : wire.group === 'nav' ? 0.85 : 0.9}
-                  filter={isHot || wire.group === 'nav' ? 'url(#node-wire-glow)' : undefined}
-                />
+                <g key={wire.id}>
+                  <path
+                    d={wire.d}
+                    stroke={activeStroke}
+                    strokeWidth={
+                      isHot
+                        ? 2.5
+                        : wire.group === 'nav' || wire.group === 'social'
+                          ? 1.65
+                          : 1.25
+                    }
+                    strokeDasharray={wire.dashed ? '5 5' : isHot ? '6 4' : undefined}
+                    strokeOpacity={isHot ? 1 : wire.group === 'nav' ? 0.85 : 0.85}
+                    filter={
+                      isHot || wire.group === 'nav' ? 'url(#node-wire-glow)' : undefined
+                    }
+                    className={
+                      isHot
+                        ? 'animate-wire-flow-fast'
+                        : wire.dashed
+                          ? 'animate-wire-flow'
+                          : undefined
+                    }
+                  />
+
+                  {/* Traveling Signal Packet */}
+                  {(wire.hasPacket || isHot) && (
+                    <circle
+                      r={isHot ? '3.4' : '2.3'}
+                      fill={
+                        pulseBurst && (wire.id === 'wire-stay' || wire.id === 'nav-contact')
+                          ? '#34D399'
+                          : wire.group === 'social'
+                            ? wire.stroke
+                            : '#FF4422'
+                      }
+                      filter="url(#node-wire-glow)"
+                    >
+                      <animateMotion
+                        dur={isHot ? '0.95s' : wire.packetDur || '2.8s'}
+                        repeatCount="indefinite"
+                        path={wire.d}
+                      />
+                    </circle>
+                  )}
+                </g>
               );
             })}
           </svg>
 
-          {/* Column 1: CORE HUB Node + Bottom Social Nodes */}
+          {/* Column 1: Draggable CORE HUB Node + Bottom Social Nodes */}
           <div className="lg:col-span-4 relative z-10 flex flex-col items-center">
-            <div className="relative w-full rounded-2xl border border-white/15 bg-[#121212]/95 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+            <div
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              onMouseEnter={() => !isDragging && setHoveredNode('core')}
+              onMouseLeave={() => !isDragging && setHoveredNode(null)}
+              style={{
+                transform: `translate3d(${hubOffset.x}px, ${hubOffset.y}px, 0)`,
+              }}
+              className={`relative w-full select-none rounded-2xl border bg-[#121212]/95 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.65)] transition-shadow ${
+                isDragging
+                  ? 'cursor-grabbing border-[#CC2200] shadow-[0_0_32px_rgba(204,34,0,0.35)]'
+                  : 'lg:cursor-grab border-white/15 hover:border-white/35'
+              }`}
+            >
               {/* Top Bar */}
               <div className="flex items-center justify-between font-tech text-[10px] uppercase tracking-[0.2em] text-white/50 mb-5">
                 <span className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#CC2200]" />
+                  <span className="h-2 w-2 rounded-full bg-[#CC2200] animate-pulse" />
                   <span>CORE HUB</span>
                 </span>
-                <span>V2.6.0</span>
+                <div className="flex items-center gap-2">
+                  {isHubMoved && (
+                    <button
+                      type="button"
+                      onClick={() => setHubOffset({ x: 0, y: 0 })}
+                      className="inline-flex items-center gap-1 rounded border border-white/20 px-1.5 py-0.5 text-[9px] text-white/70 hover:border-[#CC2200] hover:text-white cursor-pointer"
+                      title="Reset node position"
+                    >
+                      <RotateCcw className="h-2.5 w-2.5" />
+                      RESET
+                    </button>
+                  )}
+                  <span>V2.6.0</span>
+                  <GripVertical className="hidden lg:inline h-3.5 w-3.5 text-white/30" />
+                </div>
               </div>
 
               {/* Brand Mark */}
@@ -315,13 +491,21 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
               {/* Right Edge Output Port */}
               <span
                 ref={coreRightRef}
-                className="hidden lg:block absolute -right-1.5 top-1/2 -translate-y-1/2 h-3 w-3 rounded-full border border-white/40 bg-[#1A1A1A]"
+                className={`hidden lg:block absolute -right-1.5 top-1/2 -translate-y-1/2 h-3 w-3 rounded-full border transition-colors ${
+                  hoveredNode === 'core'
+                    ? 'border-[#CC2200] bg-[#CC2200]'
+                    : 'border-white/40 bg-[#1A1A1A]'
+                }`}
               />
 
               {/* Bottom Edge Output Port */}
               <span
                 ref={coreBottomRef}
-                className="hidden lg:block absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-3 w-3 rounded-full border border-white/40 bg-[#1A1A1A]"
+                className={`hidden lg:block absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-3 w-3 rounded-full border transition-colors ${
+                  hoveredNode === 'core'
+                    ? 'border-[#CC2200] bg-[#CC2200]'
+                    : 'border-white/40 bg-[#1A1A1A]'
+                }`}
               />
             </div>
 
@@ -330,7 +514,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
               {SOCIAL_NODES.map((node) => {
                 const Icon = node.icon;
                 const wireId = `social-${node.id}`;
-                const isHot = hoveredWire === wireId;
+                const isHot = activeCircuit.has(wireId);
                 return (
                   <a
                     key={node.id}
@@ -346,13 +530,13 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                         handleAction(node.href);
                       }
                     }}
-                    onMouseEnter={() => setHoveredWire(wireId)}
-                    onMouseLeave={() => setHoveredWire(null)}
+                    onMouseEnter={() => setHoveredNode(wireId)}
+                    onMouseLeave={() => setHoveredNode(null)}
                     title={node.label}
                     aria-label={node.label}
                     className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ${
                       isHot
-                        ? 'border-[#CC2200] bg-[#CC2200] text-white -translate-y-0.5 shadow-[0_0_16px_rgba(204,34,0,0.65)]'
+                        ? 'border-[#CC2200] bg-[#CC2200] text-white -translate-y-1 shadow-[0_0_18px_rgba(204,34,0,0.7)]'
                         : 'border-white/20 bg-[#141414] text-white/75 hover:text-white'
                     }`}
                   >
@@ -371,20 +555,27 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
             <ul className="space-y-3 font-tech text-xs">
               {NAV_ITEMS.map((item) => {
                 const wireId = `nav-${item.id}`;
+                const isHot = activeCircuit.has(wireId);
                 return (
                   <li key={item.id} className="relative flex items-center">
                     <span
                       ref={(el) => {
                         navDotRefs.current[item.id] = el;
                       }}
-                      className="mr-3 h-2 w-2 shrink-0 rounded-full bg-[#CC2200]"
+                      className={`mr-3 h-2 w-2 shrink-0 rounded-full transition-transform duration-200 ${
+                        isHot
+                          ? 'bg-[#FF4422] scale-125 shadow-[0_0_8px_#CC2200]'
+                          : 'bg-[#CC2200]'
+                      }`}
                     />
                     <button
                       type="button"
                       onClick={() => handleAction(item.target)}
-                      onMouseEnter={() => setHoveredWire(wireId)}
-                      onMouseLeave={() => setHoveredWire(null)}
-                      className="text-left text-white/80 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                      onMouseEnter={() => setHoveredNode(wireId)}
+                      onMouseLeave={() => setHoveredNode(null)}
+                      className={`text-left transition-colors cursor-pointer whitespace-nowrap ${
+                        isHot ? 'text-white font-bold' : 'text-white/75 hover:text-white'
+                      }`}
                     >
                       {item.label}
                     </button>
@@ -401,7 +592,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
             </ul>
           </div>
 
-          {/* Column 3: CAPABILITIES / SERVICES Nodes */}
+          {/* Column 3: CAPABILITIES Nodes */}
           <div className="lg:col-span-3 lg:pl-4 relative z-10">
             <div className="font-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#CC2200] mb-4">
               CAPABILITIES
@@ -409,20 +600,25 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
             <ul className="space-y-3 font-tech text-xs">
               {SERVICE_ITEMS.map((srv) => {
                 const wireId = `srv-${srv.id}`;
+                const isHot = activeCircuit.has(wireId);
                 return (
                   <li key={srv.id} className="flex items-center">
                     <span
                       ref={(el) => {
                         serviceDotRefs.current[srv.id] = el;
                       }}
-                      className="mr-3 h-2 w-2 shrink-0 rounded-full bg-white/30"
+                      className={`mr-3 h-2 w-2 shrink-0 rounded-full transition-colors ${
+                        isHot ? 'bg-[#CC2200] shadow-[0_0_8px_#CC2200]' : 'bg-white/30'
+                      }`}
                     />
                     <button
                       type="button"
                       onClick={() => onScrollTo(srv.target)}
-                      onMouseEnter={() => setHoveredWire(wireId)}
-                      onMouseLeave={() => setHoveredWire(null)}
-                      className="text-left text-white/75 hover:text-[#CC2200] transition-colors cursor-pointer"
+                      onMouseEnter={() => setHoveredNode(wireId)}
+                      onMouseLeave={() => setHoveredNode(null)}
+                      className={`text-left transition-colors cursor-pointer ${
+                        isHot ? 'text-white font-bold' : 'text-white/75 hover:text-[#CC2200]'
+                      }`}
                     >
                       {srv.label}
                     </button>
@@ -442,13 +638,17 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
               <div className="flex items-center gap-2.5 font-tech text-xs">
                 <span
                   ref={contactDotRef}
-                  className="h-2 w-2 shrink-0 rounded-full bg-white/30"
+                  className={`h-2 w-2 shrink-0 rounded-full transition-colors ${
+                    activeCircuit.has('wire-contact')
+                      ? 'bg-[#CC2200] shadow-[0_0_8px_#CC2200]'
+                      : 'bg-white/30'
+                  }`}
                 />
                 <Mail className="h-3.5 w-3.5 shrink-0 text-[#CC2200]" />
                 <a
                   href={`mailto:${FOUNDER.email}`}
-                  onMouseEnter={() => setHoveredWire('wire-contact')}
-                  onMouseLeave={() => setHoveredWire(null)}
+                  onMouseEnter={() => setHoveredNode('wire-contact')}
+                  onMouseLeave={() => setHoveredNode(null)}
                   className="font-bold text-white hover:text-[#CC2200] transition-colors break-all"
                 >
                   {FOUNDER.email}
@@ -490,18 +690,22 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
               {subscribed ? (
                 <div className="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 font-tech text-xs text-emerald-300">
                   <Check className="h-4 w-4 shrink-0" />
-                  <span>YOU&apos;RE ON THE REBEL DISPATCH.</span>
+                  <span>SIGNAL LOCKED // DISPATCH CONFIRMED.</span>
                 </div>
               ) : (
                 <form
                   onSubmit={handleSubscribe}
-                  onMouseEnter={() => setHoveredWire('wire-stay')}
-                  onMouseLeave={() => setHoveredWire(null)}
+                  onMouseEnter={() => setHoveredNode('wire-stay')}
+                  onMouseLeave={() => setHoveredNode(null)}
                   className="relative flex items-center"
                 >
                   <span
                     ref={stayDotRef}
-                    className="mr-3 h-2 w-2 shrink-0 rounded-full bg-white/30"
+                    className={`mr-3 h-2 w-2 shrink-0 rounded-full transition-colors ${
+                      activeCircuit.has('wire-stay')
+                        ? 'bg-[#CC2200] shadow-[0_0_8px_#CC2200]'
+                        : 'bg-white/30'
+                    }`}
                   />
                   <div className="flex flex-1 items-center rounded-xl border border-white/15 bg-[#121212] p-1.5 pl-4 focus-within:border-[#CC2200]">
                     <input
