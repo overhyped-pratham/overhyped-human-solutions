@@ -15,21 +15,25 @@ export function MethodologySection() {
   return (
     <section
       id="method"
-      className="relative z-20 border-t border-[#0A0A0A] bg-[#F5F0E8]"
+      className="relative z-20 border-t-2 border-[#000000] bg-[#F7F7F7]"
     >
       {/* Desktop 50/50 Sticky Split Crossfade Runway */}
       <div ref={runwayRef} className="hidden lg:block h-[420vh] relative">
         <div className="sticky top-0 h-screen w-full grid grid-cols-2 overflow-hidden">
-          {/* Left Cream Narrative Pane */}
-          <div className="relative flex flex-col justify-between bg-[#F5F0E8] border-r border-[#0A0A0A] p-14 xl:p-20">
-            <div className="pt-8 flex items-center justify-between font-tech text-[11px] uppercase tracking-[0.2em]">
-              <span className="text-[#CC2200] font-bold">
-                ✦ // ANTI-CONVENTION METHODOLOGY
-              </span>
-              <span className="text-[#3A3A3A]">4 STAGES</span>
+          {/* Left Light Editorial Narrative Pane */}
+          <div className="relative flex flex-col justify-between bg-[#F7F7F7] border-r-2 border-[#000000] p-14 xl:p-20 overflow-hidden">
+            <div className="pointer-events-none absolute right-6 bottom-12 font-display text-[10rem] leading-none text-stroke-subtle select-none">
+              04
             </div>
 
-            <div className="relative h-[340px] flex items-center">
+            <div className="relative z-10 pt-8 flex items-center justify-between font-tech text-[11px] uppercase tracking-[0.2em]">
+              <span className="text-[#549A00] font-bold">
+                ✦ 04 // ANTI-CONVENTION METHODOLOGY
+              </span>
+              <span className="text-[#636363]">4 STAGES</span>
+            </div>
+
+            <div className="relative z-10 h-[340px] flex items-center">
               {METHODOLOGY_STAGES.map((stage, idx) => {
                 const dist = Math.abs(stageFloat - idx);
                 // Crisp non-overlapping crossfade: stage fades completely out before next fades in
@@ -49,13 +53,13 @@ export function MethodologySection() {
                       visibility: opacity <= 0.01 ? 'hidden' : 'visible',
                     }}
                   >
-                    <div className="font-tech text-xs uppercase tracking-[0.2em] text-[#CC2200] font-bold">
+                    <div className="inline-flex w-fit items-center gap-2 bg-[#000000] text-[#76B900] px-3 py-1 font-tech text-xs uppercase tracking-[0.2em] font-bold">
                       {stage.title}
                     </div>
-                    <h2 className="font-editorial font-black uppercase text-5xl xl:text-6xl leading-[0.94] tracking-tight text-[#0A0A0A]">
+                    <h2 className="font-display uppercase text-5xl xl:text-6xl leading-[0.92] tracking-tight text-[#000000]">
                       {stage.headline}
                     </h2>
-                    <p className="max-w-lg text-base xl:text-lg leading-relaxed text-[#3A3A3A] font-ui">
+                    <p className="max-w-lg text-base xl:text-lg leading-relaxed text-[#4B4B4B] font-ui">
                       {stage.description}
                     </p>
                   </div>
@@ -63,16 +67,16 @@ export function MethodologySection() {
               })}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#0A0A0A]/20 pt-5 font-tech text-xs uppercase tracking-[0.18em]">
-              <span className="font-bold text-[#0A0A0A]">
+            <div className="relative z-10 flex items-center justify-between border-t-2 border-black/15 pt-5 font-tech text-xs uppercase tracking-[0.18em]">
+              <span className="font-bold text-[#000000]">
                 {METHODOLOGY_STAGES[activeIdx].tag}
               </span>
               <div className="flex gap-1.5">
                 {METHODOLOGY_STAGES.map((s, idx) => (
                   <span
                     key={s.numeral}
-                    className={`h-2 w-6 transition-colors ${
-                      idx === activeIdx ? 'bg-[#CC2200]' : 'bg-[#0A0A0A]/15'
+                    className={`h-2 w-7 transition-colors ${
+                      idx === activeIdx ? 'bg-[#76B900]' : 'bg-black/15'
                     }`}
                   />
                 ))}
@@ -80,11 +84,11 @@ export function MethodologySection() {
             </div>
           </div>
 
-          {/* Right White Giant Blur-Crossfade Numerals Pane */}
-          <div className="relative flex flex-col justify-between bg-white p-14 xl:p-20 overflow-hidden">
-            <div className="pt-8 flex items-center justify-between font-tech text-[11px] uppercase tracking-[0.2em] text-[#3A3A3A]">
+          {/* Right Dark Obsidian Giant Blur-Crossfade Numerals Pane */}
+          <div className="relative flex flex-col justify-between bg-[#0C0C0C] dark-tech-grid p-14 xl:p-20 overflow-hidden">
+            <div className="pt-8 flex items-center justify-between font-tech text-[11px] uppercase tracking-[0.2em] text-[#898989]">
               <span>PHASE_TELEMETRY</span>
-              <span className="text-[#0A0A0A] font-bold">
+              <span className="text-[#76B900] font-bold">
                 {Math.round(progress * 100)}% ROLLED
               </span>
             </div>
@@ -99,9 +103,9 @@ export function MethodologySection() {
                 return (
                   <div
                     key={stage.numeral}
-                    className="absolute select-none font-tech font-bold text-[#CC2200] leading-none tracking-tighter"
+                    className="absolute select-none font-display text-[#76B900] leading-none tracking-tighter drop-shadow-[0_0_32px_rgba(118,185,0,0.28)]"
                     style={{
-                      fontSize: 'clamp(11rem, 21vw, 22rem)',
+                      fontSize: 'clamp(12rem, 23vw, 24rem)',
                       opacity,
                       filter: `blur(${blurPx}px)`,
                       transform: `scale(${scale})`,
@@ -113,8 +117,8 @@ export function MethodologySection() {
               })}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#0A0A0A]/20 pt-5 font-tech text-xs text-[#3A3A3A]">
-              <span className="text-[#CC2200] font-bold">
+            <div className="flex items-center justify-between border-t border-white/15 pt-5 font-tech text-xs text-[#898989]">
+              <span className="text-[#A5DE15] font-bold">
                 {'>'} {METHODOLOGY_STAGES[activeIdx].signal}
               </span>
               <span>NO RETAINERS // FULL OWNERSHIP</span>
@@ -126,31 +130,31 @@ export function MethodologySection() {
       {/* Mobile Fallback */}
       <div className="lg:hidden px-4 sm:px-6 py-14 space-y-5">
         <div className="flex items-center justify-between font-tech text-[10px] sm:text-[11px] uppercase tracking-[0.18em]">
-          <span className="text-[#CC2200] font-bold">
-            ✦ // ANTI-CONVENTION METHODOLOGY
+          <span className="text-[#549A00] font-bold">
+            ✦ 04 // ANTI-CONVENTION METHODOLOGY
           </span>
-          <span className="text-[#3A3A3A]">4 STAGES</span>
+          <span className="text-[#636363]">4 STAGES</span>
         </div>
         {METHODOLOGY_STAGES.map((stage) => (
           <div
             key={stage.numeral}
-            className="rounded-2xl border border-[#0A0A0A] bg-white p-5 sm:p-6 space-y-3 brutal-shadow-sm"
+            className="chamfer-panel border-2 border-[#000000] bg-white p-5 sm:p-6 space-y-3 brutal-shadow-sm"
           >
             <div className="flex items-baseline justify-between">
-              <span className="font-tech text-4xl font-bold text-[#CC2200]">
+              <span className="font-display text-5xl text-[#76B900]">
                 {stage.numeral}
               </span>
-              <span className="font-tech text-[10px] uppercase tracking-[0.16em] text-[#3A3A3A]">
+              <span className="bg-[#000000] text-white px-2 py-0.5 font-tech text-[10px] uppercase tracking-[0.16em]">
                 {stage.title}
               </span>
             </div>
-            <h3 className="font-editorial font-black uppercase text-2xl text-[#0A0A0A]">
+            <h3 className="font-display uppercase text-3xl text-[#000000]">
               {stage.headline}
             </h3>
-            <p className="text-sm text-[#3A3A3A] leading-relaxed font-ui">
+            <p className="text-sm text-[#4B4B4B] leading-relaxed font-ui">
               {stage.description}
             </p>
-            <div className="border-t border-[#0A0A0A]/10 pt-2.5 font-tech text-[10px] text-[#CC2200] font-bold">
+            <div className="border-t border-black/15 pt-2.5 font-tech text-[10px] text-[#549A00] font-bold">
               {'>'} {stage.signal}
             </div>
           </div>

@@ -10,7 +10,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
-  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const headlineRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerTiltRef = useRef({ x: 0, y: 0 });
   const { y: scrollY, velocity } = useScrollKinematics();
@@ -57,7 +57,7 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
     return () => clearTimeout(timer);
   }, [typedText, isDeleting, taglineIndex]);
 
-  // Kinetic Scroll-to-Roll Canvas Sculpture
+  // Kinetic Scroll-to-Roll Canvas Sculpture (NVIDIA Obsidian + #76B900 Green)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -91,7 +91,7 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(-angle * 0.45);
-      ctx.strokeStyle = 'rgba(10, 10, 10, 0.25)';
+      ctx.strokeStyle = 'rgba(118, 185, 0, 0.38)';
       ctx.lineWidth = 1.25;
       ctx.setLineDash([5, 7]);
       ctx.beginPath();
@@ -99,7 +99,7 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
       ctx.stroke();
       ctx.restore();
 
-      // Bold brutalist orbital rings
+      // Bold orbital rings (NVIDIA Green + Crisp White + Neon Lime)
       for (let i = 0; i < 3; i++) {
         ctx.save();
         ctx.translate(cx, cy);
@@ -107,8 +107,8 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
         const rx = baseR * (1 - i * 0.14);
         const ry = rx * (0.48 + 0.16 * Math.sin(angle * 0.8 + i));
 
-        ctx.strokeStyle = i === 1 ? '#CC2200' : '#0A0A0A';
-        ctx.lineWidth = i === 1 ? 3 : 2;
+        ctx.strokeStyle = i === 1 ? '#76B900' : i === 2 ? '#A5DE15' : 'rgba(255,255,255,0.75)';
+        ctx.lineWidth = i === 1 ? 3 : 1.8;
         ctx.beginPath();
         ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
         ctx.stroke();
@@ -117,9 +117,9 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
         const nodeAngle = angle * 1.6 + i * 2.1;
         const nx = Math.cos(nodeAngle) * rx;
         const ny = Math.sin(nodeAngle) * ry;
-        ctx.fillStyle = i === 1 ? '#0A0A0A' : '#CC2200';
+        ctx.fillStyle = i === 1 ? '#FFFFFF' : i === 2 ? '#A5DE15' : '#76B900';
         ctx.beginPath();
-        ctx.arc(nx, ny, 6, 0, Math.PI * 2);
+        ctx.arc(nx, ny, 5.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
@@ -128,20 +128,23 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(angle * 0.7);
-      ctx.fillStyle = '#0A0A0A';
+      ctx.fillStyle = '#161616';
+      ctx.strokeStyle = '#76B900';
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(0, 0, baseR * 0.34, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
 
-      // Vermilion inner ring
-      ctx.strokeStyle = '#CC2200';
+      // Electric Green inner ring
+      ctx.strokeStyle = '#76B900';
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.arc(0, 0, baseR * 0.24, 0, Math.PI * 2);
       ctx.stroke();
 
       // Convention-eliminator slash
-      ctx.strokeStyle = '#F5F0E8';
+      ctx.strokeStyle = '#A5DE15';
       ctx.lineWidth = 4.5;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -156,8 +159,8 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
       for (let t = 0; t < 24; t++) {
         const theta = (t / 24) * Math.PI * 2 + angle * 0.25;
         const inner = baseR * 1.03;
-        const outer = t % 6 === 0 ? baseR * 1.12 : baseR * 1.07;
-        ctx.strokeStyle = t % 6 === 0 ? '#CC2200' : 'rgba(10,10,10,0.4)';
+        const outer = t % 6 === 0 ? baseR * 1.13 : baseR * 1.07;
+        ctx.strokeStyle = t % 6 === 0 ? '#76B900' : 'rgba(255,255,255,0.28)';
         ctx.lineWidth = t % 6 === 0 ? 2 : 1;
         ctx.beginPath();
         ctx.moveTo(Math.cos(theta) * inner, Math.sin(theta) * inner);
@@ -187,75 +190,98 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full bg-[#F5F0E8] paper-grid pt-24 pb-12 px-4 sm:pt-28 sm:pb-16 sm:px-6 md:px-12 flex items-center border-b border-[#0A0A0A] overflow-x-clip"
+      className="relative min-h-screen w-full bg-[#FFFFFF] paper-grid pt-24 pb-16 px-4 sm:pt-28 sm:pb-20 sm:px-6 md:px-12 flex items-center border-b-2 border-[#000000] overflow-x-clip"
     >
-      <div className="mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-        {/* Left Editorial Column */}
+      {/* Subtle NVIDIA GTC-style Geometric Wireframe Accent (Top-Right) */}
+      <svg
+        className="pointer-events-none absolute right-0 top-14 h-[380px] w-[420px] opacity-25 hidden md:block"
+        viewBox="0 0 420 380"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M120 0L240 200L0 200Z" stroke="#000000" strokeOpacity="0.18" />
+        <path d="M240 200L360 0L120 0Z" stroke="#000000" strokeOpacity="0.18" />
+        <path d="M360 0L420 100L240 200Z" stroke="#000000" strokeOpacity="0.18" />
+        <path d="M240 200L420 200L330 350Z" stroke="#000000" strokeOpacity="0.18" />
+        <line x1="90" y1="0" x2="290" y2="340" stroke="#76B900" strokeWidth="2.5" />
+      </svg>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        {/* Left Editorial Manga Column */}
         <div ref={headlineRef} className="lg:col-span-7 space-y-5 sm:space-y-6">
-          <div className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[#0A0A0A] bg-white px-3 py-1.5 font-tech text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] max-w-full">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#CC2200] animate-pulse" />
-            <span className="truncate">OVERHYPED HUMAN SOLUTIONS // EST. 2026</span>
+          {/* Chapter Eyebrow */}
+          <div className="hero-stagger flex flex-wrap items-center gap-3 font-tech text-[10px] sm:text-[11px] uppercase tracking-[0.18em]">
+            <span className="bg-[#000000] text-[#FFFFFF] px-2.5 py-1 font-bold">
+              CHAPTER 01
+            </span>
+            <span className="h-[2px] w-8 bg-[#76B900]" />
+            <span className="text-[#636363] font-medium">
+              OVERHYPED HUMAN SOLUTIONS // EST. 2026
+            </span>
+            <span className="inline-flex items-center gap-1.5 border border-[#000000] bg-[#F7F7F7] px-2.5 py-0.5 text-[10px] font-bold text-[#000000]">
+              <span className="h-2 w-2 rounded-full bg-[#76B900] animate-pulse" />
+              Q1 SLOTS: 2 LEFT
+            </span>
           </div>
 
-          <h1 className="hero-stagger font-editorial font-black uppercase text-[#0A0A0A] text-[clamp(2.05rem,8.4vw,5.2rem)] leading-[0.94] tracking-tight">
-            YOUR INDUSTRY RUNS ON{' '}
-            <span className="relative inline-block text-[#CC2200]">
-              90% RECYCLED
-              {/* Hand-drawn Vermilion Brush Underline */}
-              <svg
-                className="pointer-events-none absolute -bottom-2 left-0 w-full h-4"
-                viewBox="0 0 360 18"
-                fill="none"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M3 12C82 4 210 2 356 9"
-                  stroke="#CC2200"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  className="animate-draw"
-                />
-                <path
-                  d="M18 16C115 11 245 10 340 14"
-                  stroke="#CC2200"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  opacity="0.7"
-                />
-              </svg>
-            </span>{' '}
-            PLAYBOOKS.
-          </h1>
+          {/* Massive Layered Display Headline with Diagonal NVIDIA Green Brush Slash */}
+          <div className="hero-stagger relative py-1">
+            {/* Jagged NVIDIA Green Brushstroke Slash behind Outlined Text */}
+            <svg
+              className="pointer-events-none absolute left-[-4%] top-[34%] w-[104%] h-14 sm:h-20 -rotate-2 z-0"
+              viewBox="0 0 800 90"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 52 L140 34 L290 42 L480 24 L670 30 L794 14 L782 58 L610 66 L420 62 L210 76 L18 78 Z"
+                fill="#76B900"
+              />
+              <path
+                d="M32 62 L260 48 L540 36 L770 22"
+                stroke="#BFF230"
+                strokeWidth="3"
+                strokeOpacity="0.7"
+              />
+            </svg>
+
+            <h1 className="relative z-10 font-display uppercase text-[clamp(2.85rem,8.4vw,6.2rem)] leading-[0.88] tracking-tight text-[#000000]">
+              <span className="block">YOUR INDUSTRY RUNS ON</span>
+              <span className="block text-stroke-ink drop-shadow-[2px_2px_0px_rgba(0,0,0,0.08)]">
+                90% RECYCLED
+              </span>
+              <span className="block">PLAYBOOKS.</span>
+            </h1>
+          </div>
 
           {/* Rotating Typewriter Motto */}
-          <div className="hero-stagger flex flex-wrap items-center gap-3 font-tech text-sm md:text-base">
-            <span className="bg-[#0A0A0A] text-[#F5F0E8] px-2.5 py-1 text-xs uppercase tracking-[0.16em]">
+          <div className="hero-stagger flex flex-wrap items-center gap-3 font-tech text-xs sm:text-sm md:text-base">
+            <span className="bg-[#000000] text-[#76B900] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em]">
               MOTTO
             </span>
-            <span className="font-bold text-[#CC2200] tracking-tight">
+            <span className="font-bold text-[#000000] tracking-tight">
               {typedText}
-              <span className="animate-caret inline-block w-[2px] h-4 bg-[#0A0A0A] ml-0.5 align-middle" />
+              <span className="animate-caret inline-block w-[2px] h-4 bg-[#76B900] ml-0.5 align-middle" />
             </span>
           </div>
 
-          <p className="hero-stagger max-w-xl text-base md:text-lg leading-relaxed text-[#3A3A3A] font-ui">
-            Most startups hire safe agencies and end up looking identical to the competitor
-            they tried to beat.{' '}
-            <strong className="text-[#0A0A0A]">Overhyped Human Solutions</strong> kills the
-            template—engineering radical websites, custom AI pipelines, and unfair product
-            architecture built to{' '}
-            <span className="underline decoration-[#CC2200] decoration-2 underline-offset-4 font-semibold text-[#0A0A0A]">
-              eliminate the convention
+          {/* Editorial Subheadline with Instrument Serif Italic Accent */}
+          <p className="hero-stagger max-w-xl text-base md:text-lg leading-relaxed text-[#4B4B4B] font-ui">
+            Most startups hire safe agencies and look identical to the competitor they tried
+            to beat. <strong className="text-[#000000]">Overhyped Human Solutions</strong>{' '}
+            kills the template—building radical interfaces and custom AI pipelines to{' '}
+            <span className="font-serif-italic italic text-xl md:text-2xl text-[#549A00] font-normal underline decoration-[#76B900] decoration-2 underline-offset-4">
+              eliminate the convention.
             </span>
-            .
           </p>
 
-          {/* Stamp + Dual CTAs */}
-          <div className="hero-stagger pt-2 flex flex-wrap items-center gap-4">
+          {/* Chamfered Dual CTAs (Manga + NVIDIA Style) */}
+          <div className="hero-stagger pt-1 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={onOpenModal}
-              className="group inline-flex items-center gap-3 rounded-full bg-[#CC2200] px-7 py-3.5 font-tech text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white border border-[#0A0A0A] brutal-shadow transition-all hover:-translate-y-0.5 hover:bg-[#0A0A0A] cursor-pointer"
+              className="chamfer-btn group inline-flex items-center gap-3 bg-[#76B900] px-7 py-3.5 font-tech text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-[#000000] transition-all hover:-translate-y-0.5 hover:bg-[#A5DE15] cursor-pointer"
             >
               <span>Start a Rebellion</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -264,26 +290,46 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
             <button
               type="button"
               onClick={() => onScrollTo('#manifesto')}
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 font-tech text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-[#0A0A0A] border border-[#0A0A0A] transition-all hover:bg-[#0A0A0A] hover:text-white cursor-pointer"
+              className="group inline-flex items-center gap-2 border-2 border-[#000000] bg-white px-6 py-3 font-tech text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-[#000000] transition-all hover:bg-[#000000] hover:text-[#76B900] cursor-pointer"
             >
               <span>Scroll to Roll</span>
-              <ArrowDownRight className="h-4 w-4 text-[#CC2200] transition-transform group-hover:translate-y-0.5" />
+              <ArrowDownRight className="h-4 w-4 text-[#76B900] transition-transform group-hover:translate-y-0.5" />
             </button>
+          </div>
 
-            {/* Tilted Slots Open Stamp */}
-            <div className="ml-1 -rotate-3 border-2 border-dashed border-[#CC2200] bg-[#CC2200]/10 px-3 py-1.5 font-tech text-[10px] font-bold uppercase tracking-[0.18em] text-[#CC2200]">
-              Q1 SLOTS: 2 LEFT
+          {/* Spec Metadata Strip (Inspired by divyanshu-kubde.vercel.app) */}
+          <div className="hero-stagger pt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-black/15 max-w-xl font-tech text-[11px]">
+            <div>
+              <span className="block text-[#898989] uppercase tracking-[0.16em] text-[9px]">
+                FOCUS
+              </span>
+              <span className="font-bold text-[#000000]">Anti-Template Systems</span>
+            </div>
+            <div>
+              <span className="block text-[#898989] uppercase tracking-[0.16em] text-[9px]">
+                ENGINE
+              </span>
+              <span className="font-bold text-[#000000]">GSAP · Lenis · Custom AI</span>
+            </div>
+            <div>
+              <span className="block text-[#898989] uppercase tracking-[0.16em] text-[9px]">
+                STATUS
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-bold text-[#000000]">
+                <span className="h-2 w-2 rounded-full bg-[#76B900] animate-pulse" />
+                Shipping in 48h
+              </span>
             </div>
           </div>
 
-          <div className="hero-stagger pt-1 flex items-center gap-2 font-tech text-xs text-[#3A3A3A]">
-            <Sparkles className="h-3.5 w-3.5 text-[#CC2200]" />
+          <div className="hero-stagger flex items-center gap-2 font-tech text-xs text-[#636363]">
+            <Sparkles className="h-3.5 w-3.5 text-[#76B900]" />
             <span>
               Still skeptical?{' '}
               <button
                 type="button"
                 onClick={() => onScrollTo('#capabilities')}
-                className="underline decoration-[#CC2200] underline-offset-4 text-[#0A0A0A] font-semibold hover:text-[#CC2200] cursor-pointer"
+                className="underline decoration-[#76B900] decoration-2 underline-offset-4 text-[#000000] font-semibold hover:text-[#549A00] cursor-pointer"
               >
                 Roll down to watch convention get erased →
               </button>
@@ -291,7 +337,7 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Right Kinetic Core Column */}
+        {/* Right Kinetic Core Column — Dark Obsidian NVIDIA Telemetry Panel */}
         <div
           className="lg:col-span-5 flex flex-col items-center justify-center"
           onMouseMove={handleMouseMove}
@@ -299,28 +345,33 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
             pointerTiltRef.current = { x: 0, y: 0 };
           }}
         >
-          <div className="relative w-full max-w-[440px] aspect-square rounded-3xl border border-[#0A0A0A] bg-white p-4 brutal-shadow overflow-hidden">
+          <div className="relative w-full max-w-[440px] aspect-square chamfer-panel border-2 border-[#000000] bg-[#0C0C0C] text-white p-4 brutal-shadow-green overflow-hidden">
+            {/* Subtle Halftone Corner Overlay */}
+            <div className="pointer-events-none absolute inset-0 halftone-dark opacity-45" />
+
             {/* Top Telemetry Strip */}
-            <div className="flex items-center justify-between gap-2 border-b border-[#0A0A0A]/15 pb-2.5 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em]">
-              <span className="flex items-center gap-1.5 font-bold text-[#0A0A0A]">
-                <span className="h-2 w-2 rounded-full bg-[#CC2200]" />
+            <div className="relative z-10 flex items-center justify-between gap-2 border-b border-white/15 pb-2.5 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em]">
+              <span className="flex items-center gap-1.5 font-bold text-white">
+                <span className="h-2 w-2 bg-[#76B900] animate-pulse" />
                 KINETIC_CORE.01
               </span>
-              <span className="text-[#3A3A3A]">
-                VELOCITY: <strong className="text-[#CC2200]">{liveRpm} RPM</strong>
+              <span className="text-[#898989]">
+                VELOCITY: <strong className="text-[#A5DE15]">{liveRpm} RPM</strong>
               </span>
             </div>
 
             <canvas
               ref={canvasRef}
-              className="w-full h-[calc(100%-58px)] block"
+              className="relative z-10 w-full h-[calc(100%-58px)] block"
               aria-label="Interactive kinetic anti-convention sculpture"
             />
 
             {/* Bottom Telemetry Strip */}
-            <div className="flex items-center justify-between gap-2 border-t border-[#0A0A0A]/15 pt-2.5 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#3A3A3A]">
+            <div className="relative z-10 flex items-center justify-between gap-2 border-t border-white/15 pt-2.5 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#898989]">
               <span className="truncate">STATUS: ELIMINATING_DEFAULTS</span>
-              <span className="text-[#0A0A0A] font-bold shrink-0">Y: {Math.round(scrollY)}PX</span>
+              <span className="text-[#76B900] font-bold shrink-0">
+                Y: {Math.round(scrollY)}PX
+              </span>
             </div>
           </div>
         </div>

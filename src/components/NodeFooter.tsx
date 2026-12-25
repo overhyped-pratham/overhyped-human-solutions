@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
+  ArrowUp,
   Check,
   Github,
   Globe,
@@ -35,7 +36,7 @@ const SOCIAL_NODES = [
     icon: Github,
     href: FOUNDER.github,
     external: true,
-    wireColor: '#E5E7EB',
+    wireColor: '#FFFFFF',
   },
   {
     id: 'linkedin',
@@ -43,7 +44,7 @@ const SOCIAL_NODES = [
     icon: Linkedin,
     href: FOUNDER.linkedin,
     external: true,
-    wireColor: '#06B6D4',
+    wireColor: '#76B900',
   },
   {
     id: 'mail',
@@ -51,7 +52,7 @@ const SOCIAL_NODES = [
     icon: Mail,
     href: `mailto:${FOUNDER.email}`,
     external: false,
-    wireColor: '#EC4899',
+    wireColor: '#A5DE15',
   },
   {
     id: 'web',
@@ -59,7 +60,7 @@ const SOCIAL_NODES = [
     icon: Globe,
     href: '#hero',
     external: false,
-    wireColor: '#F5F0E8',
+    wireColor: '#76B900',
   },
   {
     id: 'cli',
@@ -67,7 +68,7 @@ const SOCIAL_NODES = [
     icon: Terminal,
     href: '#capabilities',
     external: false,
-    wireColor: '#3B82F6',
+    wireColor: '#A5DE15',
   },
   {
     id: 'rebel',
@@ -75,7 +76,7 @@ const SOCIAL_NODES = [
     icon: Sparkles,
     href: '#modal',
     external: false,
-    wireColor: '#CC2200',
+    wireColor: '#BFF230',
   },
 ];
 
@@ -189,7 +190,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
       });
     }
 
-    // 2. Core Hub Right Port -> Navigation Red Dot Ports
+    // 2. Core Hub Right Port -> Navigation Green Dot Ports
     const coreRight = centerOf(coreRightRef.current);
     if (coreRight) {
       NAV_ITEMS.forEach((item, idx) => {
@@ -199,7 +200,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
         nextWires.push({
           id: `nav-${item.id}`,
           d: `M ${coreRight.x} ${coreRight.y} C ${coreRight.x + dx * 0.48} ${coreRight.y}, ${target.x - dx * 0.42} ${target.y}, ${target.x} ${target.y}`,
-          stroke: '#CC2200',
+          stroke: '#76B900',
           dashed: true,
           group: 'nav',
           hasPacket: idx === 2 || idx === 5 || idx === 7,
@@ -218,7 +219,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
         nextWires.push({
           id: `srv-${srv.id}`,
           d: `M ${capTail.x} ${capTail.y} C ${capTail.x + dx * 0.5} ${capTail.y}, ${target.x - dx * 0.45} ${target.y}, ${target.x} ${target.y}`,
-          stroke: 'rgba(255,255,255,0.28)',
+          stroke: 'rgba(118,185,0,0.4)',
           dashed: false,
           group: 'service',
           hasPacket: idx === 1,
@@ -227,7 +228,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
       });
     }
 
-    // 4. Navigation "Founder" -> Contact Dot (routed low under Capabilities column into gutter)
+    // 4. Navigation "Founder" -> Contact Dot
     const founderTail = centerOf(navTailRefs.current['founder']);
     const contactDot = centerOf(contactDotRef.current);
     if (founderTail && contactDot) {
@@ -235,7 +236,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
       nextWires.push({
         id: 'wire-contact',
         d: `M ${founderTail.x} ${founderTail.y} C ${founderTail.x + dx * 0.72} ${founderTail.y}, ${contactDot.x - dx * 0.16} ${contactDot.y + 40}, ${contactDot.x} ${contactDot.y}`,
-        stroke: 'rgba(255,255,255,0.26)',
+        stroke: 'rgba(118,185,0,0.38)',
         dashed: false,
         group: 'contact',
         hasPacket: true,
@@ -251,7 +252,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
       nextWires.push({
         id: 'wire-stay',
         d: `M ${contactTail.x} ${contactTail.y} C ${contactTail.x + dx * 0.52} ${contactTail.y}, ${stayDot.x - dx * 0.45} ${stayDot.y}, ${stayDot.x} ${stayDot.y}`,
-        stroke: 'rgba(255,255,255,0.26)',
+        stroke: 'rgba(118,185,0,0.38)',
         dashed: false,
         group: 'contact',
         hasPacket: true,
@@ -330,20 +331,20 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
   return (
     <footer
       id="contact"
-      className="relative z-20 bg-[#0A0A0A] text-[#F5F0E8] dot-grid-dark border-t border-white/10 overflow-hidden"
+      className="relative z-20 bg-[#000000] text-[#FFFFFF] dot-grid-dark border-t-2 border-[#76B900] overflow-hidden"
     >
-      {/* Subtle Ambient Vermilion Glow */}
+      {/* Subtle Ambient NVIDIA Green Glow */}
       <div
         className={`pointer-events-none absolute -top-28 left-1/4 h-64 w-[520px] rounded-full blur-[120px] transition-opacity duration-500 ${
-          hoveredNode || isDragging ? 'bg-[#CC2200]/28 opacity-100' : 'bg-[#CC2200]/15 opacity-85'
+          hoveredNode || isDragging ? 'bg-[#76B900]/30 opacity-100' : 'bg-[#76B900]/15 opacity-85'
         }`}
       />
 
-      <div className="relative mx-auto max-w-[1400px] px-5 pt-14 pb-24 sm:px-6 md:pt-16 md:pb-10 md:px-12">
+      <div className="relative mx-auto max-w-[1400px] px-5 pt-14 pb-10 sm:px-6 md:pt-16 md:px-12">
         {/* Interactive Canvas Header Hint */}
-        <div className="hidden lg:flex items-center justify-between mb-5 font-tech text-[10px] uppercase tracking-[0.18em] text-white/40">
-          <span>WORKFLOW_GRAPH // DRAG CORE HUB TO FLEX WIRES · HOVER NODES TO TRACE CIRCUITS</span>
-          <span className="text-white/55">
+        <div className="hidden lg:flex items-center justify-between mb-5 font-tech text-[10px] uppercase tracking-[0.18em] text-[#898989]">
+          <span>08 // WORKFLOW_GRAPH — DRAG CORE HUB TO FLEX WIRES · HOVER NODES TO TRACE CIRCUITS</span>
+          <span className="text-[#76B900]">
             {hoveredNode
               ? `TRACING: ${hoveredNode.toUpperCase()}`
               : `HUB_OFFSET: (${Math.round(hubOffset.x)}, ${Math.round(hubOffset.y)})`}
@@ -353,7 +354,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
         {/* n8n Node Graph Canvas */}
         <div
           ref={containerRef}
-          className="relative grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-8 items-start pb-14 border-b border-white/10"
+          className="relative grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-8 items-start pb-14 border-b border-white/15"
         >
           {/* Dynamic SVG Connector Layer (Desktop) */}
           <svg
@@ -375,9 +376,9 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                 (pulseBurst && (wire.id === 'wire-stay' || wire.id === 'nav-contact'));
               const activeStroke =
                 pulseBurst && (wire.id === 'wire-stay' || wire.id === 'nav-contact')
-                  ? '#10B981'
+                  ? '#BFF230'
                   : isHot
-                    ? '#CC2200'
+                    ? '#A5DE15'
                     : wire.stroke;
 
               return (
@@ -393,7 +394,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                           : 1.25
                     }
                     strokeDasharray={wire.dashed ? '5 5' : isHot ? '6 4' : undefined}
-                    strokeOpacity={isHot ? 1 : wire.group === 'nav' ? 0.85 : 0.85}
+                    strokeOpacity={isHot ? 1 : 0.85}
                     filter={
                       isHot || wire.group === 'nav' ? 'url(#node-wire-glow)' : undefined
                     }
@@ -412,10 +413,10 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                       r={isHot ? '3.4' : '2.3'}
                       fill={
                         pulseBurst && (wire.id === 'wire-stay' || wire.id === 'nav-contact')
-                          ? '#34D399'
+                          ? '#BFF230'
                           : wire.group === 'social'
                             ? wire.stroke
-                            : '#FF4422'
+                            : '#A5DE15'
                       }
                       filter="url(#node-wire-glow)"
                     >
@@ -443,16 +444,16 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
               style={{
                 transform: `translate3d(${hubOffset.x}px, ${hubOffset.y}px, 0)`,
               }}
-              className={`relative w-full select-none rounded-2xl border bg-[#121212]/95 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.65)] transition-shadow ${
+              className={`relative w-full select-none chamfer-panel border-2 bg-[#161616]/95 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.85)] transition-shadow ${
                 isDragging
-                  ? 'cursor-grabbing border-[#CC2200] shadow-[0_0_32px_rgba(204,34,0,0.35)]'
-                  : 'lg:cursor-grab border-white/15 hover:border-white/35'
+                  ? 'cursor-grabbing border-[#A5DE15] shadow-[0_0_32px_rgba(118,185,0,0.45)]'
+                  : 'lg:cursor-grab border-white/25 hover:border-[#76B900]'
               }`}
             >
               {/* Top Bar */}
-              <div className="flex items-center justify-between font-tech text-[10px] uppercase tracking-[0.2em] text-white/50 mb-5">
-                <span className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#CC2200] animate-pulse" />
+              <div className="flex items-center justify-between font-tech text-[10px] uppercase tracking-[0.2em] text-[#898989] mb-5">
+                <span className="flex items-center gap-2 text-white">
+                  <span className="h-2 w-2 bg-[#76B900] animate-pulse" />
                   <span>CORE HUB</span>
                 </span>
                 <div className="flex items-center gap-2">
@@ -460,32 +461,32 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                     <button
                       type="button"
                       onClick={() => setHubOffset({ x: 0, y: 0 })}
-                      className="inline-flex items-center gap-1 rounded border border-white/20 px-1.5 py-0.5 text-[9px] text-white/70 hover:border-[#CC2200] hover:text-white cursor-pointer"
+                      className="inline-flex items-center gap-1 border border-[#76B900]/40 px-1.5 py-0.5 text-[9px] text-[#A5DE15] hover:border-[#76B900] hover:text-white cursor-pointer"
                       title="Reset node position"
                     >
                       <RotateCcw className="h-2.5 w-2.5" />
                       RESET
                     </button>
                   )}
-                  <span>V2.6.0</span>
-                  <GripVertical className="hidden lg:inline h-3.5 w-3.5 text-white/30" />
+                  <span>VOL. 01</span>
+                  <GripVertical className="hidden lg:inline h-3.5 w-3.5 text-white/35" />
                 </div>
               </div>
 
               {/* Brand Mark */}
               <div className="flex items-center gap-2.5 mb-4">
-                <span className="font-editorial font-black text-2xl md:text-3xl tracking-tight text-white">
-                  Overhyped
+                <span className="font-display text-3xl md:text-4xl uppercase tracking-wide text-white">
+                  OVERHYPED
                 </span>
-                <span className="rounded border border-[#CC2200]/70 bg-[#CC2200]/10 px-2 py-0.5 font-tech text-[9px] font-bold uppercase tracking-[0.18em] text-[#CC2200]">
+                <span className="bg-[#76B900] px-2 py-0.5 font-tech text-[9px] font-bold uppercase tracking-[0.18em] text-[#000000]">
                   HUMANS
                 </span>
               </div>
 
-              <p className="font-ui text-xs md:text-sm leading-relaxed text-white/60">
+              <p className="font-ui text-xs md:text-sm leading-relaxed text-[#EEEEEE]/75">
                 Eliminate the convention. Custom product systems, kinetic interfaces &amp;
                 bespoke AI built by{' '}
-                <span className="text-white/90 font-medium">{FOUNDER.name}</span>.
+                <span className="text-white font-semibold">{FOUNDER.name}</span>.
               </p>
 
               {/* Right Edge Output Port */}
@@ -493,8 +494,8 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                 ref={coreRightRef}
                 className={`hidden lg:block absolute -right-1.5 top-1/2 -translate-y-1/2 h-3 w-3 rounded-full border transition-colors ${
                   hoveredNode === 'core'
-                    ? 'border-[#CC2200] bg-[#CC2200]'
-                    : 'border-white/40 bg-[#1A1A1A]'
+                    ? 'border-[#A5DE15] bg-[#76B900]'
+                    : 'border-[#76B900]/60 bg-[#0C0C0C]'
                 }`}
               />
 
@@ -503,8 +504,8 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                 ref={coreBottomRef}
                 className={`hidden lg:block absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-3 w-3 rounded-full border transition-colors ${
                   hoveredNode === 'core'
-                    ? 'border-[#CC2200] bg-[#CC2200]'
-                    : 'border-white/40 bg-[#1A1A1A]'
+                    ? 'border-[#A5DE15] bg-[#76B900]'
+                    : 'border-[#76B900]/60 bg-[#0C0C0C]'
                 }`}
               />
             </div>
@@ -557,8 +558,8 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                     aria-label={node.label}
                     className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ${
                       isHot
-                        ? 'border-[#CC2200] bg-[#CC2200] text-white -translate-y-1 shadow-[0_0_18px_rgba(204,34,0,0.7)]'
-                        : 'border-white/20 bg-[#141414] text-white/75 hover:text-white'
+                        ? 'border-[#A5DE15] bg-[#76B900] text-[#000000] -translate-y-1 shadow-[0_0_18px_rgba(118,185,0,0.85)]'
+                        : 'border-white/25 bg-[#161616] text-[#76B900] hover:text-white'
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -570,7 +571,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
 
           {/* Column 2: NAVIGATION Nodes */}
           <div className="lg:col-span-2 lg:pl-6 relative z-10">
-            <div className="font-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#CC2200] mb-4">
+            <div className="font-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#76B900] mb-4">
               NAVIGATION
             </div>
             <ul className="space-y-3 font-tech text-xs">
@@ -585,8 +586,8 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                       }}
                       className={`mr-3 h-2 w-2 shrink-0 rounded-full transition-transform duration-200 ${
                         isHot
-                          ? 'bg-[#FF4422] scale-125 shadow-[0_0_8px_#CC2200]'
-                          : 'bg-[#CC2200]'
+                          ? 'bg-[#A5DE15] scale-125 shadow-[0_0_8px_#A5DE15]'
+                          : 'bg-[#76B900]'
                       }`}
                     />
                     <button
@@ -595,7 +596,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                       onMouseEnter={() => setHoveredNode(wireId)}
                       onMouseLeave={() => setHoveredNode(null)}
                       className={`text-left transition-colors cursor-pointer whitespace-nowrap ${
-                        isHot ? 'text-white font-bold' : 'text-white/75 hover:text-white'
+                        isHot ? 'text-[#A5DE15] font-bold' : 'text-white/75 hover:text-[#76B900]'
                       }`}
                     >
                       {item.label}
@@ -615,7 +616,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
 
           {/* Column 3: CAPABILITIES Nodes */}
           <div className="lg:col-span-3 lg:pl-4 relative z-10">
-            <div className="font-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#CC2200] mb-4">
+            <div className="font-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#76B900] mb-4">
               CAPABILITIES
             </div>
             <ul className="space-y-3 font-tech text-xs">
@@ -629,7 +630,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                         serviceDotRefs.current[srv.id] = el;
                       }}
                       className={`mr-3 h-2 w-2 shrink-0 rounded-full transition-colors ${
-                        isHot ? 'bg-[#CC2200] shadow-[0_0_8px_#CC2200]' : 'bg-white/30'
+                        isHot ? 'bg-[#A5DE15] shadow-[0_0_8px_#A5DE15]' : 'bg-white/30'
                       }`}
                     />
                     <button
@@ -638,7 +639,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                       onMouseEnter={() => setHoveredNode(wireId)}
                       onMouseLeave={() => setHoveredNode(null)}
                       className={`text-left transition-colors cursor-pointer ${
-                        isHot ? 'text-white font-bold' : 'text-white/75 hover:text-[#CC2200]'
+                        isHot ? 'text-[#A5DE15] font-bold' : 'text-white/75 hover:text-[#76B900]'
                       }`}
                     >
                       {srv.label}
@@ -653,7 +654,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
           <div className="lg:col-span-3 relative z-10 space-y-8">
             {/* Contact Node */}
             <div className="space-y-2.5">
-              <div className="font-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#CC2200]">
+              <div className="font-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#76B900]">
                 CONTACT
               </div>
               <div className="flex items-center gap-2.5 font-tech text-xs">
@@ -661,23 +662,23 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                   ref={contactDotRef}
                   className={`h-2 w-2 shrink-0 rounded-full transition-colors ${
                     activeCircuit.has('wire-contact')
-                      ? 'bg-[#CC2200] shadow-[0_0_8px_#CC2200]'
+                      ? 'bg-[#A5DE15] shadow-[0_0_8px_#A5DE15]'
                       : 'bg-white/30'
                   }`}
                 />
-                <Mail className="h-3.5 w-3.5 shrink-0 text-[#CC2200]" />
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#76B900]" />
                 <a
                   href={`mailto:${FOUNDER.email}`}
                   onMouseEnter={() => setHoveredNode('wire-contact')}
                   onMouseLeave={() => setHoveredNode(null)}
-                  className="font-bold text-white hover:text-[#CC2200] transition-colors break-all"
+                  className="font-bold text-white hover:text-[#76B900] transition-colors break-all"
                 >
                   {FOUNDER.email}
                 </a>
               </div>
-              <div className="pl-5 space-y-1 font-tech text-[11px] text-white/55">
+              <div className="pl-5 space-y-1 font-tech text-[11px] text-[#898989]">
                 <div className="flex items-center gap-2">
-                  <Globe className="h-3 w-3 text-white/40" />
+                  <Globe className="h-3 w-3 text-[#76B900]/75" />
                   <span>Founder: {FOUNDER.name}</span>
                 </div>
                 <div className="flex items-center gap-3 pt-0.5">
@@ -685,7 +686,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                     href={FOUNDER.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#CC2200] transition-colors"
+                    className="text-[#76B900] hover:text-[#A5DE15] transition-colors"
                   >
                     GitHub ↗
                   </a>
@@ -694,7 +695,7 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                     href={FOUNDER.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#CC2200] transition-colors"
+                    className="text-[#76B900] hover:text-[#A5DE15] transition-colors"
                   >
                     LinkedIn ↗
                   </a>
@@ -702,15 +703,15 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
               </div>
             </div>
 
-            {/* Stay Updated Node */}
+            {/* Stay Updated Node (NVIDIA Newsletter style) */}
             <div className="space-y-3">
-              <div className="font-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#CC2200]">
+              <div className="font-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#76B900]">
                 STAY UPDATED
               </div>
 
               {subscribed ? (
-                <div className="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 font-tech text-xs text-emerald-300">
-                  <Check className="h-4 w-4 shrink-0" />
+                <div className="flex items-center gap-2 border border-[#76B900]/60 bg-[#76B900]/15 px-4 py-3 font-tech text-xs text-[#A5DE15]">
+                  <Check className="h-4 w-4 shrink-0 text-[#76B900]" />
                   <span>SIGNAL LOCKED // DISPATCH CONFIRMED.</span>
                 </div>
               ) : (
@@ -724,22 +725,22 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
                     ref={stayDotRef}
                     className={`mr-3 h-2 w-2 shrink-0 rounded-full transition-colors ${
                       activeCircuit.has('wire-stay')
-                        ? 'bg-[#CC2200] shadow-[0_0_8px_#CC2200]'
+                        ? 'bg-[#A5DE15] shadow-[0_0_8px_#A5DE15]'
                         : 'bg-white/30'
                     }`}
                   />
-                  <div className="flex flex-1 items-center rounded-xl border border-white/15 bg-[#121212] p-1.5 pl-4 focus-within:border-[#CC2200]">
+                  <div className="flex flex-1 items-center border border-white/25 bg-[#161616] p-1.5 pl-4 focus-within:border-[#76B900]">
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Email address..."
-                      className="w-full bg-transparent font-tech text-xs text-white placeholder:text-white/40 focus:outline-none"
+                      className="w-full bg-transparent font-tech text-xs text-white placeholder:text-[#898989] focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#CC2200] text-white hover:bg-white hover:text-[#0A0A0A] transition-colors cursor-pointer"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#76B900] text-[#000000] hover:bg-[#A5DE15] transition-colors cursor-pointer"
                       aria-label="Subscribe"
                     >
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -751,19 +752,22 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
           </div>
         </div>
 
-        {/* Bottom Telemetry Bar */}
-        <div className="pt-8 md:pr-20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-tech text-[11px] text-white/55">
+        {/* Bottom Colophon & Telemetry Bar */}
+        <div className="pt-8 md:pr-20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-tech text-[11px] text-[#898989]">
           <div className="flex flex-wrap items-center gap-3">
+            <span className="bg-[#76B900] text-[#000000] px-2 py-0.5 font-bold">
+              完 END OF VOL. 01
+            </span>
             <span>© 2026 OVERHYPED HUMAN SOLUTIONS.</span>
-            <span>|</span>
-            <span className="flex items-center gap-1.5 text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="hidden sm:inline">|</span>
+            <span className="flex items-center gap-1.5 text-[#A5DE15]">
+              <span className="h-2 w-2 rounded-full bg-[#76B900] animate-pulse" />
               ALL SYSTEMS REBELLING
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-2 text-emerald-400">
+            <div className="flex items-center gap-2 text-[#76B900]">
               <svg width="56" height="16" viewBox="0 0 56 16" fill="none">
                 <path
                   d="M1 10 L9 10 L13 3 L19 14 L25 6 L31 10 L39 10 L43 4 L49 12 L55 8"
@@ -775,8 +779,15 @@ export function NodeFooter({ onScrollTo, onOpenModal }: NodeFooterProps) {
               </svg>
               <span>CONVENTION_INDEX: 0%</span>
             </div>
-            <span className="hidden sm:inline text-white/25">|</span>
-            <span>FOUNDER: {FOUNDER.name.toUpperCase()}</span>
+            <span className="hidden sm:inline text-white/20">|</span>
+            <button
+              type="button"
+              onClick={() => onScrollTo('#hero')}
+              className="inline-flex items-center gap-1 text-white underline decoration-[#76B900] decoration-2 underline-offset-4 hover:text-[#A5DE15] cursor-pointer"
+            >
+              <span>Read it again</span>
+              <ArrowUp className="h-3 w-3" />
+            </button>
           </div>
         </div>
       </div>

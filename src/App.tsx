@@ -4,6 +4,7 @@ import type { ServiceCardData } from './data/siteData';
 import { BootPreloader } from './components/BootPreloader';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
+import { ChapterRail } from './components/ChapterRail';
 import { HeroSection } from './components/HeroSection';
 import { MarqueeTicker } from './components/MarqueeTicker';
 import { CurtainWipeSection } from './components/CurtainWipeSection';
@@ -55,7 +56,7 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#F5F0E8] text-[#0A0A0A]">
+    <div className="relative min-h-screen bg-[#FFFFFF] text-[#000000]">
       {!booted && <BootPreloader onDone={() => setBooted(true)} />}
       <CustomCursor />
 
@@ -63,6 +64,7 @@ export function App() {
         onOpenModal={() => setModalOpen(true)}
         onScrollTo={handleScrollTo}
       />
+      <ChapterRail onScrollTo={handleScrollTo} />
 
       <main>
         <HeroSection

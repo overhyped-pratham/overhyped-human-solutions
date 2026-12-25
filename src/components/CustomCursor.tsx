@@ -42,7 +42,7 @@ export function CustomCursor() {
     <div
       className="pointer-events-none fixed left-0 top-0 z-[999] hidden md:block transition-transform duration-75 ease-out"
       style={{
-        transform: `translate3d(${pos.x}px, ${pos.y}px, 0) scale(${hovering ? 1.25 : 1})`,
+        transform: `translate3d(${pos.x}px, ${pos.y}px, 0) scale(${hovering ? 1.28 : 1})`,
       }}
     >
       <svg
@@ -50,12 +50,12 @@ export function CustomCursor() {
         height="26"
         viewBox="0 0 26 26"
         fill="none"
-        className="-translate-x-1 -translate-y-1 drop-shadow-[0_1px_1px_rgba(10,10,10,0.2)]"
+        className="-translate-x-1 -translate-y-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
       >
         <path
           d="M3 2L22 11.5L13.2 14.2L9.8 22.5L3 2Z"
-          fill={hovering ? '#CC2200' : '#F5F0E8'}
-          stroke="#CC2200"
+          fill={hovering ? '#A5DE15' : '#76B900'}
+          stroke="#000000"
           strokeWidth="2"
           strokeLinejoin="round"
         />

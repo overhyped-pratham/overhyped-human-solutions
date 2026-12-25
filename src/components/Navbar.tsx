@@ -7,12 +7,12 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'MANIFESTO', target: '#manifesto' },
-  { label: 'CAPABILITIES', target: '#capabilities' },
-  { label: 'METHOD', target: '#method' },
-  { label: 'EDGE', target: '#edge' },
-  { label: 'FOUNDER', target: '#founder' },
-  { label: 'FAQ', target: '#faq' },
+  { num: '01', label: 'MANIFESTO', target: '#manifesto' },
+  { num: '02', label: 'CAPABILITIES', target: '#capabilities' },
+  { num: '03', label: 'METHOD', target: '#method' },
+  { num: '04', label: 'EDGE', target: '#edge' },
+  { num: '05', label: 'FOUNDER', target: '#founder' },
+  { num: '06', label: 'FAQ', target: '#faq' },
 ];
 
 export function Navbar({ onOpenModal, onScrollTo }: NavbarProps) {
@@ -65,61 +65,63 @@ export function Navbar({ onOpenModal, onScrollTo }: NavbarProps) {
         <nav
           className={`mx-auto flex items-center justify-between gap-2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             scrolled
-              ? 'max-w-4xl rounded-full border border-[#0A0A0A]/25 px-3 py-1.5 sm:px-4 sm:py-2 liquid-pill-glass shadow-[0_12px_36px_rgba(10,10,10,0.12)]'
-              : 'max-w-[1440px] border-b border-transparent px-4 py-3.5 sm:px-6 sm:py-4 md:px-10 bg-transparent'
+              ? 'max-w-5xl rounded-md border-2 border-[#000000] px-3 py-2 sm:px-5 sm:py-2.5 liquid-pill-glass shadow-[4px_4px_0px_#76B900]'
+              : 'max-w-[1440px] border-b border-black/10 px-4 py-3.5 sm:px-6 sm:py-4 md:px-10 bg-white/90 backdrop-blur-md'
           }`}
         >
-          {/* Brand Mark */}
+          {/* Manga-style Square Monogram + Brand */}
           <button
             type="button"
             onClick={() => handleMobileNav('#hero')}
-            className="flex items-center gap-2 group text-left shrink-0"
+            className="flex items-center gap-2.5 group text-left shrink-0 cursor-pointer"
           >
-            <div className="relative flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border border-[#0A0A0A] bg-[#CC2200] text-white transition-transform duration-300 group-hover:rotate-45">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="2" />
-                <path d="M5 19L19 5" stroke="currentColor" strokeWidth="2.4" />
-              </svg>
+            <div className="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center bg-[#000000] border-2 border-[#000000] text-[#76B900] font-display text-sm sm:text-base tracking-wider transition-transform duration-300 group-hover:bg-[#76B900] group-hover:text-[#000000]">
+              OHS
             </div>
             <div className="leading-none flex items-baseline">
-              <span className="font-editorial font-black text-sm sm:text-base md:text-lg tracking-tight text-[#0A0A0A]">
-                Overhyped
+              <span className="font-display text-base sm:text-lg md:text-xl tracking-wide uppercase text-[#000000]">
+                OVERHYPED
               </span>
-              <span className="ml-1 font-tech text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#CC2200]">
-                HUMANS
+              <span className="ml-1.5 font-tech text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#549A00]">
+                // VOL.01
               </span>
             </div>
           </button>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-5 lg:gap-6">
+          {/* Desktop Numbered Chapter Links */}
+          <div className="hidden lg:flex items-center gap-5 xl:gap-6">
             {NAV_LINKS.map((item) => (
               <button
                 key={item.target}
                 type="button"
                 onClick={() => onScrollTo(item.target)}
-                className="font-tech text-[11px] font-medium uppercase tracking-[0.16em] text-[#0A0A0A]/80 hover:text-[#CC2200] transition-colors cursor-pointer"
+                className="group flex items-baseline gap-1.5 font-tech text-[11px] font-medium uppercase tracking-[0.14em] text-[#000000]/80 hover:text-[#000000] transition-colors cursor-pointer"
               >
-                {item.label}
+                <span className="text-[10px] font-bold text-[#76B900] group-hover:text-[#549A00]">
+                  {item.num}
+                </span>
+                <span className="border-b-2 border-transparent group-hover:border-[#76B900] pb-0.5 transition-colors">
+                  {item.label}
+                </span>
               </button>
             ))}
           </div>
 
-          {/* Right Controls: CTA + Mobile Menu Toggle */}
+          {/* Right Controls: Chamfered NVIDIA Green CTA + Mobile Menu Toggle */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={onOpenModal}
-              className="rounded-full bg-[#CC2200] px-3 py-1.5 sm:px-4 sm:py-2 font-tech text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-white border border-[#0A0A0A] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A0A0A] brutal-shadow-sm cursor-pointer whitespace-nowrap"
+              className="chamfer-btn bg-[#76B900] px-4 py-2 sm:px-5 sm:py-2 font-tech text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#000000] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#A5DE15] cursor-pointer whitespace-nowrap"
             >
-              <span className="sm:hidden">Rebel</span>
-              <span className="hidden sm:inline">Eliminate Convention</span>
+              <span className="sm:hidden">Rebel →</span>
+              <span className="hidden sm:inline">Eliminate Convention →</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileOpen((o) => !o)}
-              className="flex md:hidden h-8 w-8 items-center justify-center rounded-full border border-[#0A0A0A] bg-white text-[#0A0A0A] cursor-pointer"
+              className="flex lg:hidden h-8 w-8 items-center justify-center border-2 border-[#000000] bg-white text-[#000000] hover:bg-[#76B900] transition-colors cursor-pointer"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
             >
@@ -128,18 +130,23 @@ export function Navbar({ onOpenModal, onScrollTo }: NavbarProps) {
           </div>
         </nav>
 
-        {/* Mobile Brutalist Dropdown Drawer */}
+        {/* Brutalist Volume Contents Dropdown Drawer */}
         {mobileOpen && (
-          <div className="md:hidden mx-auto mt-2 max-w-4xl rounded-2xl border border-[#0A0A0A] bg-[#F5F0E8] p-4 brutal-shadow">
+          <div className="lg:hidden mx-auto mt-2 max-w-5xl border-2 border-[#000000] bg-[#0C0C0C] text-white p-4 brutal-shadow-green">
+            <div className="flex items-center justify-between font-tech text-[10px] uppercase tracking-[0.2em] text-[#76B900] mb-3 pb-2 border-b border-white/15">
+              <span>VOLUME 01 // CONTENTS</span>
+              <span>OVERHYPED HUMANS</span>
+            </div>
             <div className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((item) => (
                 <button
                   key={item.target}
                   type="button"
                   onClick={() => handleMobileNav(item.target)}
-                  className="rounded-xl border border-[#0A0A0A]/20 bg-white px-3.5 py-2.5 text-left font-tech text-[11px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A] hover:border-[#CC2200] hover:text-[#CC2200] transition-colors cursor-pointer"
+                  className="flex items-center gap-2 border border-white/15 bg-[#161616] px-3.5 py-2.5 text-left font-tech text-[11px] font-bold uppercase tracking-[0.14em] text-white hover:border-[#76B900] hover:text-[#A5DE15] transition-colors cursor-pointer"
                 >
-                  {item.label}
+                  <span className="text-[#76B900]">{item.num}</span>
+                  <span>{item.label}</span>
                 </button>
               ))}
             </div>
@@ -149,7 +156,7 @@ export function Navbar({ onOpenModal, onScrollTo }: NavbarProps) {
                 setMobileOpen(false);
                 onOpenModal();
               }}
-              className="mt-3 w-full rounded-full border border-[#0A0A0A] bg-[#CC2200] py-2.5 font-tech text-xs font-bold uppercase tracking-[0.14em] text-white cursor-pointer"
+              className="chamfer-btn mt-3 w-full bg-[#76B900] py-3 font-tech text-xs font-bold uppercase tracking-[0.14em] text-[#000000] hover:bg-[#A5DE15] cursor-pointer"
             >
               Eliminate Convention →
             </button>
