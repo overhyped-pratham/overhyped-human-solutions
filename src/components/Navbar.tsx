@@ -11,8 +11,9 @@ const NAV_LINKS = [
   { num: '02', label: 'CAPABILITIES', target: '#capabilities' },
   { num: '03', label: 'METHOD', target: '#method' },
   { num: '04', label: 'EDGE', target: '#edge' },
-  { num: '05', label: 'FOUNDER', target: '#founder' },
-  { num: '06', label: 'FAQ', target: '#faq' },
+  { num: '05', label: 'ADVISOR BRO', target: '#advisor-bro' },
+  { num: '06', label: 'FOUNDER', target: '#founder' },
+  { num: '07', label: 'FAQ', target: '#faq' },
 ];
 
 export function Navbar({ onOpenModal, onScrollTo }: NavbarProps) {
@@ -89,13 +90,13 @@ export function Navbar({ onOpenModal, onScrollTo }: NavbarProps) {
           </button>
 
           {/* Desktop Numbered Chapter Links */}
-          <div className="hidden lg:flex items-center gap-5 xl:gap-6">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-5">
             {NAV_LINKS.map((item) => (
               <button
                 key={item.target}
                 type="button"
                 onClick={() => onScrollTo(item.target)}
-                className="group flex items-baseline gap-1.5 font-tech text-[11px] font-medium uppercase tracking-[0.14em] text-[#000000]/80 hover:text-[#000000] transition-colors cursor-pointer"
+                className="group flex items-baseline gap-1.5 font-tech text-[11px] font-medium uppercase tracking-[0.12em] text-[#000000]/80 hover:text-[#000000] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span className="text-[10px] font-bold text-[#76B900] group-hover:text-[#549A00]">
                   {item.num}

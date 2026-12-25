@@ -1,32 +1,80 @@
 import { useState } from 'react';
-import { Check, X } from 'lucide-react';
-import type { ServiceCardData } from '../data/siteData';
+import { Check, Loader2, X } from 'lucide-react';
+import type { AdvisorBroBrief, ServiceCardData } from '../data/siteData';
 
 interface RebellionModalProps {
   isOpen: boolean;
   selectedService: ServiceCardData | null;
+  advisorBrief?: AdvisorBroBrief | null;
   onClose: () => void;
 }
 
 export function RebellionModal({
   isOpen,
   selectedService,
+  advisorBrief,
   onClose,
 }: RebellionModalProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [convention, setConvention] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
-  if (!isOpen && !selectedService) return null;
+  if (!isOpen && !selectedService && !advisorBrief) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setErrorMsg(null);
+    setSubmitting(true);
+
+    try {
+      if (advisorBrief) {
+        const res = await fetch('/api/advisor-bro/deploy', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            context: convention,
+            track: advisorBrief.track,
+            productId: advisorBrief.product.id,
+            selectedModules: advisorBrief.selectedModules,
+            cadence: advisorBrief.cadence,
+            deliveryMode: advisorBrief.deliveryMode,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error || 'Could not deploy product brief.');
+        }
+        setSubmittedRef(data.referenceCode || 'ADV-LOCKED');
+      } else {
+        const res = await fetch('/api/inquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, convention }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error || 'Could not transmit brief.');
+        }
+        setSubmittedRef(data.referenceCode || 'OHS-BRIEF');
+      }
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : 'Network error. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetAndClose = () => {
-    setSubmitted(false);
+    setSubmittedRef(null);
+    setErrorMsg(null);
+    setSubmitting(false);
     setName('');
     setEmail('');
     setConvention('');
@@ -39,7 +87,7 @@ export function RebellionModal({
       onClick={resetAndClose}
     >
       <div
-        className="w-full max-w-xl chamfer-panel border-2 border-[#76B900] bg-[#0C0C0C] text-white p-7 md:p-9 brutal-shadow-green relative"
+        className="w-full max-w-xl max-h-[92vh] overflow-y-auto chamfer-panel border-2 border-[#76B900] bg-[#0C0C0C] text-white p-7 md:p-9 brutal-shadow-green relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -81,17 +129,23 @@ export function RebellionModal({
               CLOSE BLUEPRINT
             </button>
           </div>
-        ) : submitted ? (
+        ) : submittedRef ? (
           <div className="py-8 text-center space-y-5">
             <div className="mx-auto flex h-14 w-14 items-center justify-center border-2 border-[#76B900] bg-[#76B900] text-[#000000]">
               <Check className="h-7 w-7" />
             </div>
+            <div className="font-tech text-xs font-bold uppercase tracking-[0.18em] text-[#A5DE15] tabular-nums">
+              REFERENCE · {submittedRef}
+            </div>
             <h3 className="font-display uppercase text-3xl sm:text-4xl text-white">
-              CONVENTION MARKED FOR DELETION.
+              {advisorBrief
+                ? 'ADVISOR BRO PRODUCT LOCKED.'
+                : 'CONVENTION MARKED FOR DELETION.'}
             </h3>
             <p className="font-ui text-sm md:text-base text-[#EEEEEE]/80 max-w-md mx-auto">
-              We received your brief. Founder Pratham Shaliya &amp; the Overhyped Human
-              Solutions team will reply within 24 hours—no sales reps, no slide decks.
+              {advisorBrief
+                ? `We logged your ${advisorBrief.track} configuration for "${advisorBrief.product.name}". Pratham Shaliya & team will reply within 24 hours with kickoff access.`
+                : 'We logged your brief. Founder Pratham Shaliya & the Overhyped Human Solutions team will reply within 24 hours—no sales reps, no slide decks.'}
             </p>
             <button
               type="button"
@@ -104,11 +158,44 @@ export function RebellionModal({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="font-tech text-xs font-bold uppercase tracking-[0.2em] text-[#76B900]">
-              ✦ // START YOUR REBELLION
+              {advisorBrief
+                ? `ADVISOR BRO // ${advisorBrief.track} DEPLOYMENT`
+                : '✦ // START YOUR REBELLION'}
             </div>
             <h3 className="font-display uppercase text-3xl sm:text-4xl leading-[0.94] text-white pr-8">
-              WHAT CONVENTION ARE WE ELIMINATING?
+              {advisorBrief
+                ? advisorBrief.product.name
+                : 'WHAT CONVENTION ARE WE ELIMINATING?'}
             </h3>
+
+            {advisorBrief && (
+              <div className="border border-[#76B900]/45 bg-[#161616] p-4 space-y-2 font-tech text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[#A5DE15] font-bold tabular-nums">
+                  <span>{advisorBrief.product.sku}</span>
+                  <span>
+                    {advisorBrief.cadence} · {advisorBrief.deliveryMode}
+                  </span>
+                </div>
+                {advisorBrief.spec && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-white font-bold tabular-nums border-t border-white/15 pt-2">
+                    <span>{advisorBrief.spec.estimatedDays} Days Est.</span>
+                    <span>{advisorBrief.spec.investmentRange}</span>
+                  </div>
+                )}
+                <div className="text-[#EEEEEE]/75 font-ui text-xs">
+                  Modules: {advisorBrief.selectedModules.join(' · ')}
+                </div>
+              </div>
+            )}
+
+            {errorMsg && (
+              <div
+                role="alert"
+                className="border border-[#E52020] bg-[#E52020]/15 px-4 py-2.5 font-tech text-xs text-[#FF8A8A]"
+              >
+                {errorMsg}
+              </div>
+            )}
 
             <div className="space-y-3 pt-2">
               <div>
@@ -141,14 +228,20 @@ export function RebellionModal({
 
               <div>
                 <label className="block font-tech text-[10px] font-bold uppercase tracking-[0.16em] text-[#898989] mb-1.5">
-                  THE BORING NORM YOU WANT TO BREAK
+                  {advisorBrief
+                    ? 'TARGET BUSINESS CONTEXT & BOTTLENECK'
+                    : 'THE BORING NORM YOU WANT TO BREAK'}
                 </label>
                 <textarea
                   rows={3}
                   required
                   value={convention}
                   onChange={(e) => setConvention(e.target.value)}
-                  placeholder="Tell us what makes your current category look identical—and what we're building instead."
+                  placeholder={
+                    advisorBrief
+                      ? `Share your current ${advisorBrief.track} goals, stack, or deadline so we tailor your ${advisorBrief.product.shortName} sprint.`
+                      : "Tell us what makes your current category look identical—and what we're building instead."
+                  }
                   className="w-full border border-white/25 bg-[#161616] px-4 py-2.5 font-ui text-sm text-white placeholder:text-[#636363] focus:border-[#76B900] focus:outline-none"
                 />
               </div>
@@ -156,9 +249,19 @@ export function RebellionModal({
 
             <button
               type="submit"
-              className="chamfer-btn w-full bg-[#76B900] py-3.5 font-tech text-xs font-bold uppercase tracking-[0.16em] text-[#000000] hover:bg-[#A5DE15] transition-colors cursor-pointer"
+              disabled={submitting}
+              className="chamfer-btn w-full inline-flex items-center justify-center gap-2 bg-[#76B900] py-3.5 font-tech text-xs font-bold uppercase tracking-[0.16em] text-[#000000] hover:bg-[#A5DE15] disabled:opacity-60 transition-colors cursor-pointer"
             >
-              TRANSMIT BRIEF →
+              {submitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>LOCKING BRIEF...</span>
+                </>
+              ) : (
+                <span>
+                  {advisorBrief ? 'LOCK PRODUCT SCOPE →' : 'TRANSMIT BRIEF →'}
+                </span>
+              )}
             </button>
           </form>
         )}
