@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ArrowDownRight, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, Cpu, Sparkles } from 'lucide-react';
 import { HERO_TAGLINES } from '../data/siteData';
 import { useScrollKinematics } from '../hooks/useScrollProgress';
 
@@ -57,7 +57,7 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
     return () => clearTimeout(timer);
   }, [typedText, isDeleting, taglineIndex]);
 
-  // Kinetic Scroll-to-Roll Canvas Sculpture (NVIDIA Obsidian + #76B900 Green)
+  // Kinetic System Index Canvas (Skyline Signal Bars + Dashed Target Crosshair + Scroll Reactivity)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -66,108 +66,155 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
 
     let animId = 0;
     let angle = 0;
+    let phase = 0;
 
     const render = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const size = canvas.clientWidth;
-      if (canvas.width !== size * dpr || canvas.height !== size * dpr) {
-        canvas.width = size * dpr;
-        canvas.height = size * dpr;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (w === 0 || h === 0) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
       }
 
       ctx.save();
       ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, size, size);
+      ctx.clearRect(0, 0, w, h);
 
-      const cx = size / 2 + pointerTiltRef.current.x * 14;
-      const cy = size / 2 + pointerTiltRef.current.y * 14;
-      const baseR = size * 0.36;
-
-      // Speed reacts to scroll velocity ("scroll to roll")
       const boost = velocityRef.current * 0.012;
       angle += 0.008 + boost;
+      phase += 0.025 + boost * 1.4;
 
-      // Outer dashed coordinate ring
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(-angle * 0.45);
-      ctx.strokeStyle = 'rgba(118, 185, 0, 0.38)';
-      ctx.lineWidth = 1.25;
-      ctx.setLineDash([5, 7]);
+      const tiltX = pointerTiltRef.current.x * 10;
+      const tiltY = pointerTiltRef.current.y * 8;
+      const cx = w / 2 + tiltX;
+      const cy = h * 0.48 + tiltY;
+      const baseLineY = h * 0.78;
+
+      // Baseline horizontal telemetry tracks
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(0, 0, baseR * 1.18, 0, Math.PI * 2);
+      ctx.moveTo(w * 0.08, baseLineY);
+      ctx.lineTo(w * 0.92, baseLineY);
+      ctx.moveTo(w * 0.08, baseLineY + 10);
+      ctx.lineTo(w * 0.92, baseLineY + 10);
       ctx.stroke();
-      ctx.restore();
 
-      // Bold orbital rings (NVIDIA Green + Crisp White + Neon Lime)
-      for (let i = 0; i < 3; i++) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(angle * (i % 2 === 0 ? 1 : -1.35) + i * 0.9);
-        const rx = baseR * (1 - i * 0.14);
-        const ry = rx * (0.48 + 0.16 * Math.sin(angle * 0.8 + i));
+      // Animated skyline signal bars (left & right clusters)
+      const bars = [
+        { x: 0.13, bw: 0.055, baseH: 0.22, waveOffset: 0.0 },
+        { x: 0.21, bw: 0.068, baseH: 0.34, waveOffset: 1.1 },
+        { x: 0.30, bw: 0.052, baseH: 0.16, waveOffset: 2.3 },
+        { x: 0.64, bw: 0.060, baseH: 0.28, waveOffset: 3.2 },
+        { x: 0.73, bw: 0.072, baseH: 0.38, waveOffset: 4.4 },
+        { x: 0.83, bw: 0.048, baseH: 0.19, waveOffset: 5.1 },
+      ];
 
-        ctx.strokeStyle = i === 1 ? '#76B900' : i === 2 ? '#A5DE15' : 'rgba(255,255,255,0.75)';
-        ctx.lineWidth = i === 1 ? 3 : 1.8;
+      const peakPoints: { x: number; y: number }[] = [];
+      bars.forEach((bar) => {
+        const pulse = Math.sin(phase + bar.waveOffset) * 0.035 + Math.min(0.08, velocityRef.current * 0.004);
+        const bh = Math.max(0.08, bar.baseH + pulse) * h;
+        const bx = bar.x * w;
+        const bw = bar.bw * w;
+        const by = baseLineY - bh;
+
+        // Dark charcoal bar body with subtle top highlight
+        const grad = ctx.createLinearGradient(bx, by, bx, baseLineY);
+        grad.addColorStop(0, 'rgba(118, 185, 0, 0.24)');
+        grad.addColorStop(0.25, 'rgba(255, 255, 255, 0.10)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0.03)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(bx, by, bw, bh);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bx, by, bw, bh);
+
+        peakPoints.push({ x: bx, y: by });
+      });
+
+      // Signal connector lines from tall left & right peaks to crosshair core
+      const leftPeak = peakPoints[1];
+      const rightPeak = peakPoints[4];
+      const outerR = Math.min(w, h) * 0.22;
+
+      if (leftPeak && rightPeak) {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
-        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.moveTo(leftPeak.x, leftPeak.y);
+        ctx.lineTo(cx - outerR, cy - outerR * 0.06);
+        ctx.moveTo(rightPeak.x, rightPeak.y);
+        ctx.lineTo(cx + outerR, cy - outerR * 0.04);
         ctx.stroke();
 
-        // Orbiting kinetic node
-        const nodeAngle = angle * 1.6 + i * 2.1;
-        const nx = Math.cos(nodeAngle) * rx;
-        const ny = Math.sin(nodeAngle) * ry;
-        ctx.fillStyle = i === 1 ? '#FFFFFF' : i === 2 ? '#A5DE15' : '#76B900';
+        // Glowing endpoint nodes on bar peaks
+        ctx.fillStyle = '#76B900';
         ctx.beginPath();
-        ctx.arc(nx, ny, 5.5, 0, Math.PI * 2);
+        ctx.arc(leftPeak.x, leftPeak.y, 4, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(rightPeak.x, rightPeak.y, 4, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      // Central kinetic core with anti-convention slash
+      // Vertical NVIDIA green stem from crosshair bottom to baseline
+      ctx.strokeStyle = '#76B900';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + outerR);
+      ctx.lineTo(cx, baseLineY + 18);
+      ctx.stroke();
+
+      // Subtle ambient radial green glow behind core
+      const coreGlow = ctx.createRadialGradient(cx, cy, 4, cx, cy, outerR * 1.4);
+      coreGlow.addColorStop(0, 'rgba(118, 185, 0, 0.22)');
+      coreGlow.addColorStop(1, 'rgba(118, 185, 0, 0)');
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR * 1.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer dashed NVIDIA green ring
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(angle * 0.7);
-      ctx.fillStyle = '#161616';
+      ctx.rotate(angle * 0.55);
       ctx.strokeStyle = '#76B900';
       ctx.lineWidth = 2;
+      ctx.setLineDash([7, 6]);
       ctx.beginPath();
-      ctx.arc(0, 0, baseR * 0.34, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Electric Green inner ring
-      ctx.strokeStyle = '#76B900';
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.arc(0, 0, baseR * 0.24, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Convention-eliminator slash
-      ctx.strokeStyle = '#A5DE15';
-      ctx.lineWidth = 4.5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-baseR * 0.2, baseR * 0.2);
-      ctx.lineTo(baseR * 0.2, -baseR * 0.2);
+      ctx.arc(0, 0, outerR, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
 
-      // Mechanical ticks around perimeter
+      // Inner counter-rotating dashed white ring
       ctx.save();
       ctx.translate(cx, cy);
-      for (let t = 0; t < 24; t++) {
-        const theta = (t / 24) * Math.PI * 2 + angle * 0.25;
-        const inner = baseR * 1.03;
-        const outer = t % 6 === 0 ? baseR * 1.13 : baseR * 1.07;
-        ctx.strokeStyle = t % 6 === 0 ? '#76B900' : 'rgba(255,255,255,0.28)';
-        ctx.lineWidth = t % 6 === 0 ? 2 : 1;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(theta) * inner, Math.sin(theta) * inner);
-        ctx.lineTo(Math.cos(theta) * outer, Math.sin(theta) * outer);
-        ctx.stroke();
-      }
+      ctx.rotate(-angle * 0.85);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.arc(0, 0, outerR * 0.62, 0, Math.PI * 2);
+      ctx.stroke();
       ctx.restore();
+
+      // Central solid pulsing NVIDIA green core dot
+      const pulseR = outerR * (0.28 + Math.sin(phase * 1.6) * 0.025);
+      ctx.fillStyle = '#76B900';
+      ctx.shadowColor = '#76B900';
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(cx, cy, pulseR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
 
       ctx.restore();
       animId = requestAnimationFrame(render);
@@ -337,7 +384,7 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Right Kinetic Core Column — Dark Obsidian NVIDIA Telemetry Panel */}
+        {/* Right Column — SYSTEM_INDEX.LOG Telemetry Card (NVIDIA Obsidian + #76B900) */}
         <div
           className="lg:col-span-5 flex flex-col items-center justify-center"
           onMouseMove={handleMouseMove}
@@ -345,33 +392,84 @@ export function HeroSection({ onOpenModal, onScrollTo }: HeroSectionProps) {
             pointerTiltRef.current = { x: 0, y: 0 };
           }}
         >
-          <div className="relative w-full max-w-[440px] aspect-square chamfer-panel border-2 border-[#000000] bg-[#0C0C0C] text-white p-4 brutal-shadow-green overflow-hidden">
-            {/* Subtle Halftone Corner Overlay */}
-            <div className="pointer-events-none absolute inset-0 halftone-dark opacity-45" />
+          <div className="relative w-full max-w-[470px] border-2 border-[#000000] bg-[#0B0B0B] text-white p-5 sm:p-6 shadow-[8px_8px_0px_#000000] overflow-hidden group">
+            {/* Subtle Dark Tech Grid Backdrop */}
+            <div
+              className="pointer-events-none absolute inset-0 opacity-45"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
+                backgroundSize: '36px 36px',
+              }}
+            />
 
-            {/* Top Telemetry Strip */}
-            <div className="relative z-10 flex items-center justify-between gap-2 border-b border-white/15 pb-2.5 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em]">
-              <span className="flex items-center gap-1.5 font-bold text-white">
-                <span className="h-2 w-2 bg-[#76B900] animate-pulse" />
-                KINETIC_CORE.01
+            {/* Top Terminal Header */}
+            <div className="relative z-10 flex items-center justify-between gap-2 border-b border-white/15 pb-3.5 mb-4 font-tech text-[11px] uppercase tracking-[0.16em]">
+              <span className="flex items-center gap-1.5 font-bold text-[#76B900]">
+                <span className="text-[#A5DE15]">&gt;_</span>
+                <span>SYSTEM_INDEX.LOG</span>
               </span>
-              <span className="text-[#898989]">
-                VELOCITY: <strong className="text-[#A5DE15]">{liveRpm} RPM</strong>
+              <span className="text-white/85 font-medium tabular-nums">
+                OHS // 2026
               </span>
             </div>
 
-            <canvas
-              ref={canvasRef}
-              className="relative z-10 w-full h-[calc(100%-58px)] block"
-              aria-label="Interactive kinetic anti-convention sculpture"
-            />
+            {/* Recessed Radar & Signal Viewport */}
+            <div className="relative z-10 border border-white/15 bg-[#101010] h-[230px] sm:h-[250px] mb-4 overflow-hidden">
+              {/* Top-right CPU Chip Icon */}
+              <div className="absolute right-3.5 top-3.5 z-20 flex items-center gap-2 font-tech text-[9px] uppercase tracking-[0.16em] text-[#898989]">
+                <span className="hidden sm:inline text-[#A5DE15] tabular-nums">
+                  {liveRpm} RPM
+                </span>
+                <Cpu className="h-5 w-5 text-[#76B900] drop-shadow-[0_0_8px_rgba(118,185,0,0.65)] transition-transform duration-300 group-hover:scale-110" />
+              </div>
 
-            {/* Bottom Telemetry Strip */}
-            <div className="relative z-10 flex items-center justify-between gap-2 border-t border-white/15 pt-2.5 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#898989]">
-              <span className="truncate">STATUS: ELIMINATING_DEFAULTS</span>
-              <span className="text-[#76B900] font-bold shrink-0">
-                Y: {Math.round(scrollY)}PX
-              </span>
+              <canvas
+                ref={canvasRef}
+                className="relative z-10 w-full h-full block"
+                aria-label="Interactive AI systems telemetry radar and signal chart"
+              />
+
+              {/* Bottom Viewport Label Row */}
+              <div className="pointer-events-none absolute inset-x-3.5 bottom-3 z-20 flex items-center justify-between font-tech text-[10px] uppercase tracking-[0.18em]">
+                <span className="flex items-center gap-1.5 text-white/75">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#76B900] animate-pulse" />
+                  APPLIED AI · SYSTEMS
+                </span>
+                <span className="text-[#76B900] font-bold tabular-nums">
+                  Y: {Math.round(scrollY)}PX
+                </span>
+              </div>
+            </div>
+
+            {/* Bottom 3 Stat Tiles */}
+            <div className="relative z-10 grid grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="border border-white/15 bg-[#111111] px-2.5 py-3.5 text-center transition-colors hover:border-[#76B900]">
+                <div className="font-tech text-2xl sm:text-3xl font-bold text-[#76B900] tabular-nums leading-none">
+                  03
+                </div>
+                <div className="mt-2 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#898989]">
+                  LIVE APPS
+                </div>
+              </div>
+
+              <div className="border border-white/15 bg-[#111111] px-2.5 py-3.5 text-center transition-colors hover:border-[#76B900]">
+                <div className="font-tech text-2xl sm:text-3xl font-bold text-white tabular-nums leading-none">
+                  48H
+                </div>
+                <div className="mt-2 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#898989]">
+                  PROTOTYPE
+                </div>
+              </div>
+
+              <div className="border border-white/15 bg-[#111111] px-2.5 py-3.5 text-center transition-colors hover:border-[#76B900]">
+                <div className="font-tech text-2xl sm:text-3xl font-bold text-white tabular-nums leading-none">
+                  0%
+                </div>
+                <div className="mt-2 font-tech text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#898989]">
+                  TEMPLATES
+                </div>
+              </div>
             </div>
           </div>
         </div>
